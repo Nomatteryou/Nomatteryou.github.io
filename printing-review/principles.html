@@ -7,35 +7,36 @@
 html,body{overflow-anchor:none}
 :root{--bg:#f4f5f7;--card:#fff;--ink:#17202b;--mut:#64707d;--line:#dfe3e8;--cyan:#0098c8;--mag:#d6336c;--yel:#e6a817;--key:#17202b;--ok:#12805c;--okbg:#e6f4ee;--bad:#c92a2a;--badbg:#fdecec;--warn:#9a6200;--warnbg:#fff4d6;--chip:#eef2f6;--shadow:0 10px 34px rgba(20,32,45,.08)}
 @media(prefers-color-scheme:dark){:root{--bg:#101419;--card:#1a2028;--ink:#edf1f5;--mut:#a7b2be;--line:#303a45;--chip:#252e38;--okbg:#12362a;--badbg:#3d1d22;--warnbg:#3a2f12;--warn:#ffd27a;--shadow:0 10px 34px rgba(0,0,0,.35)}}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans SC",system-ui,sans-serif;font-size:15px;line-height:1.6;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans SC",system-ui,sans-serif;font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 button{font:inherit;cursor:pointer;min-height:40px}
-.wrap{max-width:860px;margin:0 auto;padding:16px 14px 44px}
+.wrap{max-width:880px;margin:0 auto;padding:16px 14px 44px}
 .cmyk{display:flex;height:5px;border-radius:99px;overflow:hidden;margin-bottom:14px}.cmyk i{flex:1}.cmyk i:nth-child(1){background:#00a3d9}.cmyk i:nth-child(2){background:#e6007e}.cmyk i:nth-child(3){background:#ffcf00}.cmyk i:nth-child(4){background:#17202b}
 h1{font-family:"Noto Serif SC",serif;font-size:18px;line-height:1.3;margin:0 0 9px;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sub{color:var(--mut);font-size:13.5px;line-height:1.65;margin:0 0 12px}.sub b{color:var(--ink)}
+.sub{color:var(--mut);font-size:14px;line-height:1.65;margin:0 0 12px}.sub b{color:var(--ink)}
 /* 顶部精简：统计一行小字，筛选默认折叠、悬浮展开，不推挤下方卡片 */
 .topPanel{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:9px 12px 8px;margin-bottom:11px}
 .statsRow{display:flex;align-items:center;gap:10px}
-.stats{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--mut);font-size:12.5px;font-variant-numeric:tabular-nums}
+.stats{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--mut);font-size:13px;font-variant-numeric:tabular-nums}
 .stats b{color:var(--ink);font-size:13px}
 .stats .sep{margin:0 7px;opacity:.45}
 .filterToggle{flex:none;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:99px;padding:4px 11px;font-size:12px;font-weight:700;min-height:28px;white-space:nowrap;max-width:46vw;overflow:hidden;text-overflow:ellipsis}
 .filters{display:none;position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:50;flex-wrap:wrap;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:11px}
 .topPanel.open .filters{display:flex}
-.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:5px 11px;font-weight:600;font-size:12.5px;min-height:30px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:5px 11px;font-weight:600;font-size:13px;min-height:30px}
 .chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .chip.warnchip.on{background:var(--mag);color:#fff;border-color:var(--mag)}
 .bar{height:5px;background:var(--chip);border-radius:99px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--mag));width:0;transition:width .35s}
-.metaRow{display:flex;justify-content:space-between;gap:10px;color:var(--mut);font-size:11.5px;line-height:1.5;margin:5px 1px 0;white-space:nowrap}
+.metaRow{display:flex;justify-content:space-between;gap:10px;color:var(--mut);font-size:12px;line-height:1.5;margin:5px 1px 0;white-space:nowrap}
 #posText{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .metaRow .hint{flex:none}
 .flipWrap{perspective:1600px;perspective-origin:50% 50%}
-.flipInner{position:relative;transform:rotateY(0deg);transition:transform .72s cubic-bezier(.22,.68,.26,1);transform-style:preserve-3d;will-change:transform}
+.flipInner{position:relative;transform:rotateY(0deg);transition:transform .72s cubic-bezier(.22,.68,.26,1);transform-style:preserve-3d}
 .flipInner.flipped{transform:rotateY(180deg)}
 .flipInner.flippedRev{transform:rotateY(-180deg)}
 .flipInner.noTrans{transition:none!important}
 .flipWrap.animating .face{pointer-events:none!important}
-.face{position:absolute;top:0;left:0;right:0;height:100%;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 14px 40px rgba(20,32,45,.10),0 0 0 1px rgba(0,152,200,.04),0 0 34px rgba(0,152,200,.07);padding:clamp(15px,3.5vw,24px);backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:rotateY(0deg) translateZ(1px);will-change:transform}
+.flipWrap.animating .flipInner{will-change:transform}
+.face{position:absolute;top:0;left:0;right:0;height:100%;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 14px 40px rgba(20,32,45,.10),0 0 0 1px rgba(0,152,200,.04),0 0 34px rgba(0,152,200,.07);padding:clamp(15px,3.5vw,24px);backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:rotateY(0deg) translateZ(1px)}
 .face.back{transform:rotateY(180deg) translateZ(1px)}
 .doneStats{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 4px}
 .doneStats div{background:var(--chip);border-radius:14px;padding:12px 16px;min-width:104px}
@@ -54,9 +55,9 @@ button:disabled{opacity:.45;cursor:default}
 @media(prefers-reduced-motion:reduce){.flipInner{transition:none}}
 .metaLine{color:var(--mut);font-size:12px;font-weight:600;margin:0 0 9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .metaLine .hot{color:var(--warn);font-weight:800}.metaLine .dis{color:var(--bad);font-weight:800}
-.q{font-size:clamp(16px,3vw,19px);font-weight:800;line-height:1.55;margin:0 0 14px}
+.q{font-size:19px;font-weight:800;line-height:1.55;margin:0 0 14px}
 .opts{display:grid;gap:8px}
-.opt{display:flex;gap:10px;align-items:center;text-align:left;width:100%;border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:12px;padding:10px 13px;line-height:1.5;font-size:14.5px;transition:.15s}
+.opt{display:flex;gap:10px;align-items:center;text-align:left;width:100%;border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:12px;padding:10px 13px;line-height:1.5;font-size:15px;transition:border-color .15s,background-color .15s}
 .opt:hover{border-color:var(--cyan)}
 .opt .L{flex:0 0 24px;height:24px;font-size:13px;border-radius:50%;background:var(--chip);display:grid;place-items:center;font-weight:900}
 .opt.right{border-color:var(--ok);background:var(--okbg)}.opt.right .L{background:var(--ok);color:#fff}
@@ -69,10 +70,10 @@ button:disabled{opacity:.45;cursor:default}
 
 @keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .verdict{font-size:16px;font-weight:900;margin-bottom:4px}.verdict.ok{color:var(--ok)}.verdict.bad{color:var(--bad)}
-.ansLine{line-height:1.65;margin-bottom:12px;font-size:14.5px}.ansLine b{background:var(--okbg);color:var(--ok);padding:2px 9px;border-radius:8px}
-.pointLine{background:var(--chip);border-radius:12px;padding:10px 13px;line-height:1.65;font-size:13.5px;margin:0}
+.ansLine{line-height:1.65;margin-bottom:12px;font-size:15px}.ansLine b{background:var(--okbg);color:var(--ok);padding:2px 9px;border-radius:8px}
+.pointLine{background:var(--chip);border-radius:12px;padding:10px 13px;line-height:1.65;font-size:14px;margin:0}
 .pointLine b{color:var(--cyan)}
-.relLine{color:var(--mut);font-size:12.5px;line-height:1.65;margin:9px 2px 0}
+.relLine{color:var(--mut);font-size:13px;line-height:1.65;margin:9px 2px 0}
 .relLine b{color:var(--ink);font-weight:700}
 .selfGrade{display:none;gap:10px;margin-top:14px;flex-wrap:wrap}.selfGrade.show{display:flex}
 .nav{display:flex;justify-content:space-between;gap:9px;margin-top:12px;flex-wrap:wrap}
@@ -85,13 +86,24 @@ button:disabled{opacity:.45;cursor:default}
 .num.cur{outline:2.5px solid var(--cyan);color:var(--ink)}
 .num.ok{background:var(--okbg);color:var(--ok);border-color:transparent}
 .num.bad{background:var(--badbg);color:var(--bad);border-color:transparent}
-.foot{color:var(--mut);font-size:12px;line-height:1.7;margin-top:20px}.srcLine{color:var(--mut);font-size:12.5px;line-height:1.65;margin:10px 0 0}.srcLine a{color:var(--cyan)}.foot a{color:var(--cyan)}
+.foot{color:var(--mut);font-size:12px;line-height:1.7;margin-top:20px}.srcLine{color:var(--mut);font-size:13px;line-height:1.65;margin:10px 0 0}.srcLine a{color:var(--cyan)}.foot a{color:var(--cyan)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-/* 卡片尺寸全程固定：只做纯 rotateY 翻转，无高度过渡/拉伸/缩放，超高内容在卡内滚动 */
+/* 桌面卡高贴合本题内容（题面/解析两面取高、仍同高），切题时随翻卡平滑过渡；
+   手机端占满剩余视口（见下方媒体查询）。超高内容在卡内滚动。 */
 #card{min-height:0}
-.flipWrap{height:clamp(430px,60dvh,560px)}
+.flipWrap{height:452px;transition:height .72s cubic-bezier(.22,.68,.26,1)}
+.flipWrap.noHeightTrans{transition:none!important}
+/* 静止落定：撤掉全部 3D 变换与透视，文字按整数像素栅格化，不发糊 */
+.flipWrap.settled{perspective:none}
+.flipWrap.settled .flipInner{transform:none!important;transition:none!important;will-change:auto}
+.flipWrap.settled .face{transform:none!important}
+.flipWrap.settledFront .face.back{visibility:hidden}
+.flipWrap.settledBack .face.front{visibility:hidden}
+.face.measureFace{position:absolute;top:0;left:0;height:auto;overflow:visible;visibility:hidden;pointer-events:none;transform:none;backface-visibility:visible;-webkit-backface-visibility:visible;z-index:-1}
+.foot summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--mut);padding:4px 0}
+.foot p{margin:8px 0 0;line-height:1.75}
 .flipInner{height:100%;transition:transform .72s cubic-bezier(.22,.68,.26,1)}
-.q{font-size:clamp(15px,2.6vw,17.5px)}
+.q{font-size:17px}
 .opt{font-size:14px;padding:9px 12px}
 @media(max-width:700px){
 html,body{height:100%}
@@ -108,8 +120,8 @@ h1{font-size:17px;margin:0 0 8px;white-space:nowrap;overflow:hidden;text-overflo
 #card{flex:1;min-height:0}
 .flipWrap{height:100%}
 .face{padding:14px 14px 12px;border-radius:18px}
-.metaLine{margin-bottom:7px;font-size:11.5px}
-.q{font-size:15.5px;line-height:1.5;margin-bottom:10px}
+.metaLine{margin-bottom:7px;font-size:12px}
+.q{font-size:16px;line-height:1.5;margin-bottom:10px}
 .opts{gap:7px}.opt{padding:9px 11px;font-size:14px;line-height:1.45;border-radius:11px}
 .nav{flex:none;flex-direction:row;flex-wrap:nowrap;gap:6px;margin-top:9px}
 .nav>button{width:auto}
@@ -119,7 +131,7 @@ h1{font-size:17px;margin:0 0 8px;white-space:nowrap;overflow:hidden;text-overflo
 .foot{display:none}
 .sheet{position:fixed;left:12px;right:12px;bottom:calc(64px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:55;max-height:58dvh;overflow-y:auto;margin:0;box-shadow:var(--shadow)}
 .pointLine{padding:9px 11px}
-.ansLine{font-size:13.5px;margin-bottom:9px}
+.ansLine{font-size:14px;margin-bottom:9px}
 .verdict{font-size:15px}
 }
 
@@ -133,14 +145,14 @@ body.subMode #topPanel,body.subMode #card,body.subMode .nav,body.subMode #sheet{
 .subIntro{color:var(--mut);font-size:13px;line-height:1.65;margin:0 1px 10px}
 .subIntro b{color:var(--ink)}
 .subChips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
-.subChips button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:5px 11px;font-size:12.5px;font-weight:700;min-height:30px}
+.subChips button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:5px 11px;font-size:13px;font-weight:700;min-height:30px}
 .subGroup{font-family:"Noto Serif SC",serif;font-size:16px;margin:20px 1px 10px;scroll-margin-top:12px}
 .subGroup:first-of-type{margin-top:2px}
 .subCard{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:15px 16px 13px;margin:0 0 11px}
 .subQ{display:flex;gap:10px;align-items:flex-start}
 .subNo{flex:0 0 26px;height:26px;border-radius:8px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:900;font-size:13px;margin-top:1px}
-.subQ h3{flex:1;margin:0;font-size:15.5px;line-height:1.55}
-.subTag{flex:none;color:var(--warn);background:var(--warnbg);border-radius:99px;padding:2px 9px;font-size:11.5px;font-weight:800;margin-top:2px;white-space:nowrap}
+.subQ h3{flex:1;margin:0;font-size:16px;line-height:1.55}
+.subTag{flex:none;color:var(--warn);background:var(--warnbg);border-radius:99px;padding:2px 9px;font-size:12px;font-weight:800;margin-top:2px;white-space:nowrap}
 .subPts{margin:11px 0 0;padding-left:22px;font-size:14px;line-height:1.75}
 .subPts li{margin:0 0 5px}
 .subPts b{color:var(--cyan)}
@@ -152,8 +164,76 @@ body.subMode .wrap{height:auto;min-height:100dvh;display:block;padding-bottom:ca
 body.subMode .foot{display:block}
 .subCard{padding:13px 13px 11px}
 .subQ h3{font-size:15px}
-.subPts{font-size:13.5px;line-height:1.7;padding-left:20px}
+.subPts{font-size:14px;line-height:1.7;padding-left:20px}
 .subTag{display:none}
+}
+
+/* ===== 桌面松弛排版：信息区、题卡、按钮全面放宽留白 ===== */
+@media(min-width:701px){
+.wrap{padding:30px 24px 60px}
+.cmyk{margin-bottom:22px}
+h1{font-size:22px;margin-bottom:16px}
+.modeSwitch{padding:5px;border-radius:14px;margin-bottom:16px}
+.modeSwitch button{padding:11px 12px;font-size:15px;min-height:46px;border-radius:10px}
+.topPanel{padding:16px 18px 14px;margin-bottom:18px;border-radius:16px}
+.stats{font-size:14px}.stats b{font-size:15px}.stats .sep{margin:0 10px}
+.filterToggle{padding:6px 14px;font-size:13px;min-height:34px}
+.filters{padding:14px;gap:8px;border-radius:16px}
+.chip{padding:7px 13px;font-size:13px;min-height:34px}
+.bar{height:6px;margin-top:12px}
+.metaRow{font-size:13px;margin-top:9px}
+.face{padding:34px 38px 30px;border-radius:22px}
+.metaLine{font-size:13px;margin-bottom:14px}
+.q{font-size:21px;line-height:1.65;margin-bottom:24px}
+.opts{gap:12px}
+.opt{padding:16px 18px;font-size:16px;line-height:1.6;border-radius:14px;gap:14px;min-height:60px}
+.opt .L{flex-basis:28px;height:28px;font-size:14px}
+.think{padding:16px 18px;font-size:15px;line-height:1.75;border-radius:14px}
+.verdict{font-size:18px;margin-bottom:8px}
+.ansLine{font-size:16px;line-height:1.75;margin-bottom:18px}
+.pointLine{padding:16px 18px;font-size:15px;line-height:1.75;border-radius:14px}
+.relLine{font-size:13px;line-height:1.75;margin:14px 2px 0}
+.srcLine{font-size:13px;line-height:1.7;margin:12px 0 0}
+.flipActions{gap:12px;padding-top:22px}
+.primary{padding:13px 22px;font-size:15px;border-radius:13px;min-height:50px}
+.ghost{padding:12px 20px;font-size:15px;border-radius:13px;min-height:50px}
+.nav{margin-top:18px;gap:12px}
+.nav .right{gap:12px}
+#prevBtn{min-width:112px}#nextBtn{min-width:144px}
+.sheet{padding:24px;margin-top:22px;border-radius:22px}
+.sheet h2{font-size:18px;margin-bottom:14px}
+.nums{grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:9px}
+.num{padding:10px 0;border-radius:12px}
+.foot{margin-top:30px}
+.doneStats{gap:12px;margin:10px 0 6px}
+.doneStats div{padding:16px 20px;border-radius:16px}
+.doneStats b{font-size:24px}
+.selfGrade{gap:12px;margin-top:18px}
+.subIntro{font-size:14px;line-height:1.75;margin-bottom:14px}
+.subChips{gap:8px;margin-bottom:18px}
+.subChips button{padding:7px 14px;font-size:13px;min-height:34px}
+.subGroup{font-size:18px;margin:28px 1px 14px}
+.subCard{padding:22px 24px 20px;margin-bottom:16px;border-radius:18px}
+.subQ h3{font-size:17px;line-height:1.65}
+.subPts{font-size:15px;line-height:1.85;margin-top:14px}
+.subPts li{margin-bottom:8px}
+.subKey{padding:12px 16px;font-size:14px;line-height:1.7;margin-top:14px;border-radius:12px}
+.subSrc{font-size:13px;margin-top:12px;line-height:1.65}
+}
+@media(max-width:700px){
+.flipWrap{transition:none}
+.topPanel{padding:10px 12px 9px}
+.stats{font-size:12px}
+.face{padding:18px 16px 14px}
+.metaLine{font-size:12px;margin-bottom:9px}
+.q{font-size:16px;line-height:1.6;margin-bottom:13px}
+.opts{gap:9px}
+.opt{padding:12px 13px;font-size:14px;line-height:1.55;min-height:50px}
+.think{font-size:14px;padding:13px 14px;line-height:1.7}
+.ansLine{font-size:14px}
+.pointLine{font-size:14px;line-height:1.7;padding:11px 13px}
+.relLine{font-size:12px}
+.srcLine{font-size:12px}
 }
 </style></head><body><main class="wrap">
 <div class="cmyk"><i></i><i></i><i></i><i></i></div>
@@ -191,7 +271,7 @@ body.subMode .foot{display:block}
 </section>
 <section class="sheet" id="sheet"><h2>答题卡 <span style="color:var(--mut);font-weight:500;font-size:13px">绿=对 红=错 点题号跳转</span></h2><div class="nums" id="nums"></div></section>
 
-<p class="foot">题源：学习通作业 1–5、作业 3 两卷与第一章自测（重复合并；作业 3 待批阅卷无答案，按课程知识给出）。4 道争议题已联网核实定版，解析背面标注来源与不采学习通原答案的理由。主观题 19 题答案逐条对照《印刷原理与工艺-复习资料》《知识点精要》及课程 PPT 原文并标注出处；原工艺流程、数字印刷、网点扩大、阶调再现 4 题在上述资料中无原文依据，已删除。期末 12 月 29 日，先生，加油。</p>
+<details class="foot"><summary>题源与说明</summary><p>题源：学习通作业 1–5、作业 3 两卷与第一章自测（重复合并；作业 3 待批阅卷无答案，按课程知识给出）。4 道争议题已联网核实定版，解析背面标注来源与不采学习通原答案的理由。主观题 19 题答案逐条对照《印刷原理与工艺-复习资料》《知识点精要》及课程 PPT 原文并标注出处；原工艺流程、数字印刷、网点扩大、阶调再现 4 题在上述资料中无原文依据，已删除。期末 12 月 29 日，先生，加油。</p></details>
 </main>
 <script>
 var Q=[];
@@ -314,6 +394,7 @@ var state={}, filter="全部", order=Q.map(function(_,i){return i}), pos=0, view
 var flipped=false, showingComplete=false, animating=false;
 var frontEl=null, backEl=null, innerEl=null, wrapEl=null;
 var frontContent={mode:"empty",idx:-1}, backContent={mode:"empty",idx:-1};
+var heightIdx=-1, heightDone=false, heightTimer=null;
 var FILTERS=["全部",A1,A2,A3,A3b,A4,A5,AT,"错题重练","争议题"];
 function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
 /* 解析考点只留一句话，关联最多 3 个，不堆标签 */
@@ -517,10 +598,60 @@ function updatePointer(){
   frontEl.style.pointerEvents=(!animating&&!flipped)?"auto":"none";
   backEl.style.pointerEvents=(!animating&&flipped)?"auto":"none";
 }
-/* 卡高由 CSS 固定（桌面 clamp、手机占满剩余视口）。
-   翻题只翻卡片：不调用任何页面滚动，页面位置纹丝不动。 */
+/* 桌面卡高贴合内容：量题面与解析两面的自然高度取高（两面仍同高，
+   翻卡不改高）；只在切题/完成时随翻卡动画平滑过渡到新高，
+   预刻下一题、答题、翻回题目都不动高度，布局不跳。
+   手机端卡片占满剩余视口，不设内联高度。 */
+function isDesktop(){return !window.matchMedia||window.matchMedia("(min-width:701px)").matches}
+function measureFaceHTML(html){
+  if(!wrapEl||wrapEl.clientWidth<200)return 0;
+  var m=document.createElement("section");
+  m.className="face measureFace";
+  m.style.width=wrapEl.clientWidth+"px";
+  m.innerHTML=html;
+  wrapEl.appendChild(m);
+  var h=m.offsetHeight;
+  wrapEl.removeChild(m);
+  return h;
+}
+function applyCardHeight(idx,done,animate){
+  heightIdx=idx;heightDone=!!done;
+  if(!wrapEl)return;
+  if(!isDesktop()){wrapEl.style.height="";return}
+  if(idx<0||idx>=Q.length)return;
+  var h=Math.max(measureFaceHTML(questionHTML(idx)),measureFaceHTML(analysisHTML(idx)));
+  if(done)h=Math.max(h,measureFaceHTML(doneHTML()));
+  if(!h)return;
+  var maxH=Math.max(430,Math.min(640,Math.round(window.innerHeight*0.78)));
+  h=Math.max(350,Math.min(maxH,h));
+  if(!animate){
+    wrapEl.classList.add("noHeightTrans");
+    wrapEl.style.height=h+"px";
+    void wrapEl.offsetHeight;
+    wrapEl.classList.remove("noHeightTrans");
+  }else{
+    wrapEl.style.height=h+"px";
+  }
+}
+/* 翻卡落定后撤掉 3D 变换（.settled），静止文字锐利；
+   下一次翻卡前先无过渡恢复 3D 起始姿态，再开始动画，画面不跳。 */
+function settleCard(){
+  if(!wrapEl)return;
+  wrapEl.classList.add("settled",flipped?"settledBack":"settledFront");
+  wrapEl.classList.remove(flipped?"settledFront":"settledBack");
+}
+function unsettleCard(){
+  if(!wrapEl||!innerEl||!wrapEl.classList.contains("settled"))return;
+  innerEl.classList.add("noTrans");
+  wrapEl.classList.remove("settled","settledFront","settledBack");
+  void innerEl.offsetHeight;
+  innerEl.classList.remove("noTrans");
+  void innerEl.offsetHeight;
+}
+/* 翻题只翻卡片：不调用任何页面滚动，页面位置纹丝不动。 */
 function flipTo(target,after){
   var targetEl=target==="front"?frontEl:backEl;
+  unsettleCard();
   animating=true;wrapEl.classList.add("animating");
   flipped=target!=="front";
   targetEl.scrollTop=0;
@@ -534,6 +665,7 @@ function flipTo(target,after){
     animating=false;wrapEl.classList.remove("animating");
     updatePointer();
     if(after)after();
+    settleCard();
   }
   function onEnd(e){if(e.propertyName==="transform")finish()}
   innerEl.addEventListener("transitionend",onEnd);
@@ -577,6 +709,7 @@ function navigateMagic(newPos,dir){
   if(!(hc.mode==="q"&&hc.idx===targetIdx))setFace(hidden,{mode:"q",idx:targetIdx});
   pos=newPos;showingComplete=false;
   syncChrome();save();
+  applyCardHeight(targetIdx,false,true);
   if(flipped){
     flipTo("front",ensureBackForCurrent);
   }else{
@@ -585,6 +718,7 @@ function navigateMagic(newPos,dir){
 }
 function goDone(){
   if(animating||showingComplete||!viewList.length)return;
+  applyCardHeight(curIdx(),true,true);
   if(flipped){
     preloadNextIntoFront();
     showingComplete=true;syncChrome();save();
@@ -690,6 +824,8 @@ function renderDirect(){
   void innerEl.offsetHeight;
   innerEl.classList.remove("noTrans");
   updatePointer();syncChrome();
+  applyCardHeight(i,showingComplete,false);
+  settleCard();
 }
 function setFilter(f){
   if(animating)return;
@@ -751,6 +887,17 @@ document.addEventListener("keydown",function(e){
 });
 document.addEventListener("visibilitychange",function(){if(document.hidden)save()});
 window.addEventListener("beforeunload",save);
+window.addEventListener("resize",function(){
+  clearTimeout(heightTimer);
+  heightTimer=setTimeout(function(){
+    if(document.body.classList.contains("subMode")||heightIdx<0)return;
+    applyCardHeight(heightIdx,heightDone,false);
+  },120);
+});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){
+  if(document.body.classList.contains("subMode")||heightIdx<0)return;
+  applyCardHeight(heightIdx,heightDone,false);
+});
 var saved=loadSaved();
 rebuildList();
 if(saved&&typeof saved.curIdx==="number"){
@@ -953,6 +1100,7 @@ function setMode(sub){
   document.getElementById("modeSub").classList.toggle("on",sub);
   try{localStorage.setItem("yinshua-yuanli-mode",sub?"sub":"quiz")}catch(e){}
   if(sub)window.scrollTo(0,0);
+  else if(heightIdx>=0)applyCardHeight(heightIdx,heightDone,false);
 }
 document.getElementById("modeQuiz").onclick=function(){setMode(false)};
 document.getElementById("modeSub").onclick=function(){setMode(true)};
