@@ -59,6 +59,25 @@ h1{font-family:"Noto Serif SC",serif;font-size:30px;line-height:1.3;margin:0 0 1
 .pointLine b{color:var(--cyan)}
 .relLine{color:var(--mut);font-size:14px;line-height:1.85;margin:0}
 .relLine b{color:var(--ink)}
+
+.optBreak{margin:20px 0 6px}
+.obHead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.obHead b{font-size:16px}
+.obHead span{color:var(--mut);font-size:12.5px}
+.obRow{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:14px;padding:13px 15px;margin:9px 0}
+.obRow.right{border-color:var(--ok);background:var(--okbg)}
+.obRow.pickWrong{border-color:var(--bad);background:var(--badbg)}
+.obRow.missed{border-color:var(--yel);background:var(--warnbg)}
+.obL{flex:0 0 29px;height:29px;font-size:13px;border-radius:50%;background:var(--chip);display:grid;place-items:center;font-weight:900;margin-top:1px}
+.obRow.right .obL{background:var(--ok);color:#fff}
+.obRow.pickWrong .obL{background:var(--bad);color:#fff}
+.obRow.missed .obL{background:var(--yel);color:#17202b}
+.obBody{min-width:0}
+.obOpt{font-weight:800;line-height:1.55}
+.obTag{font-size:12px;font-weight:900;margin-left:8px;white-space:nowrap}
+.obTag.ok{color:var(--ok)}.obTag.bad{color:var(--bad)}.obTag.warn{color:var(--warn)}.obTag.mut{color:var(--mut)}
+.obNote{font-size:14.5px;line-height:1.78;margin-top:3px}
+.obToggle{width:100%;margin-top:2px;min-height:44px}
 .srcLine{color:var(--mut);font-size:13px;line-height:1.75;margin-top:18px}
 .selfGrade{display:none;gap:12px;margin-top:20px;flex-wrap:wrap}.selfGrade.show{display:flex}
 .nav{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-top:22px;flex-wrap:wrap}
@@ -118,7 +137,7 @@ h1{font-family:"Noto Serif SC",serif;font-size:30px;line-height:1.3;margin:0 0 1
 </div></div>
 <section class="sheet" id="sheet"><h2>答题卡 <span style="color:var(--mut);font-weight:500;font-size:13px">绿=对 红=错 点题号跳转</span></h2><div class="nums" id="nums"></div></section>
 <section id="subjWrap" hidden></section>
-<p class="foot">题源：学习通《印刷材料与适性》作业 1–8（重复合并）。解析依据课程《知识点精要》与 2026-12-21 划重点录音；争议题定版依据：<a href="https://doc.mbalib.com/view/bdbb6b8ba6fa68c3c940e3eabe7379cd.html" target="_blank" rel="noopener">《印刷材料及适性》纤维原料分类</a>、<a href="https://max.book118.com/html/2017/1104/138814748.shtm" target="_blank" rel="noopener">造纸化学品施胶分类</a>、<a href="https://ebooks.inflibnet.ac.in/ftp08/chapter/structure-and-properties-of-plastic-polymers/" target="_blank" rel="noopener">食品包装塑料 PE</a>。主观题依据 2026-12-21 划重点录音复习单与《知识点精要》整理，标「待回课本终核」处以课本页码为准。期末 12 月 31 日 16:00，D1208，先生，加油。</p>
+<p class="foot">题源：学习通《印刷材料与适性》作业 1–8（重复合并）。选项辨析与解析依据课程《知识点精要》与 2026-12-21 划重点录音；争议题定版依据：<a href="https://doc.mbalib.com/view/bdbb6b8ba6fa68c3c940e3eabe7379cd.html" target="_blank" rel="noopener">《印刷材料及适性》纤维原料分类</a>、<a href="https://max.book118.com/html/2017/1104/138814748.shtm" target="_blank" rel="noopener">造纸化学品施胶分类</a>、<a href="https://ebooks.inflibnet.ac.in/ftp08/chapter/structure-and-properties-of-plastic-polymers/" target="_blank" rel="noopener">食品包装塑料 PE</a>。主观题依据 2026-12-21 划重点录音复习单与《知识点精要》整理，标「待回课本终核」处以课本页码为准。期末 12 月 31 日 16:00，D1208，先生，加油。</p>
 </main>
 
 <script>
@@ -215,6 +234,33 @@ f(G8,C12,"透射光越多，油墨膜层透明度越____；吸收光越多，遮
 f(G8,C8,"流体的____是其流动中内摩擦的特性。","黏度",["黏度","粘度"],"黏度定义",["黏度定义150–151页","屈服值/触变性"],RVIS,"录音划的黏度定义原句，背准。","黏度是流体流动中内摩擦的特性。");
 f(G8,C8,"屈服值是流体产生流动所需的____。","最小剪切应力",["剪切应力"],"屈服值",["宾汉流体有屈服值","五种流体流动曲线"],RDRY,"有屈服值的流体（宾汉型）不过屈服点不流动，油墨接近宾汉假塑性。","屈服值是产生流动所需的最小剪切应力。");
 
+var OPT={"0":["针叶木含木素且含量尤其高，与「几乎不含」正相反；问哪种原料木素高时才选它。","阔叶木同属木材纤维原料，含木素，不符合「几乎不含」。","易混：草类属非木材纤维原料，但非木材不等于几乎不含木素；问非木材原料举例时草类才成立。","棉是籽毛纤维，纤维素含量极高、几乎不含木素，正合题意。"],"1":["易混：「木素去除率高」是化学法的特点；题目问化学法时才选它，机械法恰恰大部保留木素。","机械法靠机械力分离纤维、木素大部保留，所以得浆率最高，这是与化学法最显著的区别。","机械浆保留木素、纸易发黄变脆，白度高不是它的特点。","本题按课程对比抓最显著特点，判据是得率，污染大小不是给出的对比点。"],"2":["易混：网面就是反面，粗糙疏松；问哪面表面强度较高、不易拉毛时才选网面。","反面与 A 项网面是同一面，不是平滑紧密的那面。","毛布面（正面）细小纤维、胶料、填料多，平滑紧密、印刷适性好。","铜网面与网面同侧，属粗糙的反面一侧，不是平滑面。"],"3":["抗张强度属静态强度；问静态强度包括哪些时它才成立。","易混：耐破看着像动态冲击，但课程分类里耐破度仍属静态强度。","戳穿强度与环压、压缩同属动态强度，正合题意。","撕裂度属静态强度，不是动态强度。"],"4":["易混：半纤维素由多种单糖聚合而成，单糖是它的组成单元，它本身不是单糖。","半纤维素是由甘露糖、葡萄糖、半乳糖等单糖组成的多糖，亲水、易吸水膨胀。","木质素（木素）是植物纤维三大组分中的另一类，与半纤维素并列、不是一回事。","蛋白质不在植物纤维三大组分（纤维素、半纤维素、木素）之内。"],"5":["机械法靠机械力分离纤维、木素大部保留，不靠化学药品溶出木素。","化学法用化学药品溶出木素、尽量保留纤维素，如硫酸盐法、亚硫酸盐法。","易混：半化学法是化学预处理加机械磨浆，带化学步骤，但「溶出木素」的主力是化学法。","生物法不在本题「溶出木素」的课程对比口径内。"],"6":["纤维素不是次要成分，改善颜色也不是它的定位；填料、胶料、色料才是辅料。","纸的本质是植物纤维以氢键粘结成的网络，纤维素是最基本组成部分、主要原料。","易混：抗水性靠施胶取得，纤维素羟基反而亲水；问施胶作用时才往抗水上选。","纤维素是造纸主要原料，不限于彩色纸。"],"7":["针叶木是木材纤维原料，所以不是要选的「不属于」项。","阔叶木是木材纤维原料，所以不是要选的「不属于」项。","易混：桉木是具体树种，属阔叶木，仍是木材纤维原料，别被树种名绕进去。","籽毛纤维属非木材纤维原料，正是要选的「不属于木材」项。"],"8":["这句本身是对的（木素疏水、不易润胀），所以不是要选的错误说法。","易混：吸水润胀、利于纤维结合的是纤维素与半纤维素的羟基，木素疏水，这句正是错误项。","这句本身是对的（木素含量高需去除），所以不是要选的错误说法。","这句本身是对的（残留木素光照变黄、新闻纸耐久性差），所以不是要选的错误说法。"],"9":["内部施胶是教材施胶方法之一，所以不是要选的「不属于」项。","易混：「外部施胶」听着像与内部相对，但教材只分内部施胶与表面施胶两类，它不在分类内，正是要选项。","表面施胶是教材施胶方法之一，所以不是要选的「不属于」项。"],"10":["硫酸盐法是化学法，溶出木素、得率低，与「保留大量木素」相反。","亚硫酸盐法同属化学法，溶出木素，不是得率最高的方法。","机械法几乎不去除木素，得浆率最高，新闻纸主要用它。","易混：化学机械法得率也高，但题干同时要求「保留大量木素＋得率最高」，指向机械法。"],"11":["透印是油墨透到纸背的问题，与 Z 向强度不足把纤维拉起不是一回事。","Z 向强度不足时油墨分裂力把纸面纤维拉起，即拉毛。","易混：掉粉是润版液润湿加摩擦使松散粒子脱落，机理与拉毛不同；问掉粉成因时才选它。","套印不准多由含水量变化引起伸缩变形，不是 Z 向强度问题。"],"12":["易混：孔隙率描述的是纸的孔隙多少，不是纤维间黏结程度；问孔隙结构时才选它。","相对黏结面积 RBA 专门表征纤维间发生黏结的面积比例，正合题意。","平均孔半径同样描述孔的大小，不表征黏结。","白度是光学性质，与纤维黏结程度无关。"],"13":["松香胶是内部施胶胶料，所以不是要选的「不是」项。","易混：淀粉（阳离子淀粉）是表面施胶的典型胶料，不属内部施胶，正是要选项；问表面施胶胶料时才选它。","合成胶料是内部施胶胶料，所以不是要选的「不是」项。","石蜡胶是内部施胶胶料，所以不是要选的「不是」项。"],"14":["增加光滑度是表面施胶的附加效果，不是两种施胶的共同原理。","两种施胶取得憎液性能的共同原理，是减少液体在纸面的扩散和渗透。","易混：提高强度是表面施胶另有的增强作用；问表面施胶的附加作用时才选它，共同原理仍是抗扩散渗透。","增加白度靠填料、涂料，不是施胶的共同原理。"],"15":["胶料的作用是取得抗水（憎液）性能，不是提高不透明度和白度。","填料白度高、折射率高，改善光学性质，提高白度与不透明度（加多了撕裂指数和挺度下降）。","易混：染料是调色的，调色不等于提高不透明度；问调色辅料时才选它。","湿强剂顾名思义管湿强度，不是提高不透明度和白度的辅料。"],"16":["纵向与造纸机运转方向平行，纤维多沿此排列，伸缩率小于横向。","横向与运转方向垂直，受潮伸缩大于纵向；问伸缩较大的方向时才选横向。","易混：Z 向是纸的厚度方向，与平面内的纵、横不是一回事；问拉毛、Z 向强度时才选它。","径向不在纸张方向性（纵向、横向、Z 向）的课程分类里。"],"17":["白度是印刷适性的外观质量一环，应选。","光泽度同属外观质量，是印刷适性的组成部分，应选。","表面强度决定抗拉毛能力，是印刷适性的组成部分，应选。","易漏：吸墨性决定油墨渗透量与速率，与油墨匹配才适印，也是印刷适性的一部分，别漏选。"],"18":["易漏：纤维长度影响纸面表面状态，也是平滑度的影响因素，别只选压光、填料。","压光程度直接压平纸面，是平滑度的直观影响因素，应选。","填料种类影响纸面填充与平整，是平滑度的影响因素，应选。","施胶量影响纸面表面状态，也是平滑度的影响因素，应选。"],"19":["pH 低即酸性强，会加速纸张老化，这句正确，应选。","中性纸更耐久，这句正确，应选。","易混：涂料纸本就偏碱（pH>7）且照常印刷，「碱性纸不适合印刷」是错的。","酸碱性会影响干燥：pH 越小，氧化结膜干燥越慢，「不影响」是错的。"],"20":["白度（R457，457nm 蓝光反射）是光学性质，应选。","不透明度（OP=R0/R∞）是光学性质，应选。","光泽度（常用 75°）是光学性质，应选。","易混：抗张强度是力学（强度）性质，混在光学三件套里凑数；问强度性质时才选它。"],"21":["孔隙率决定油墨渗透的通道，是吸墨性的影响因素，应选。","施胶程度决定纸面抗渗透能力，是吸墨性的影响因素，应选。","表面粗糙度影响油墨接触与渗透，是吸墨性的影响因素，应选。","易混：厚度主要影响不透明度、透印，按作业口径不是吸墨性的直接因素；问透印影响因素时才往厚度上想。"],"22":["涂布后纸面均匀平滑，这是涂布纸的特点，应选。","涂布提高光泽度，这是涂布纸的特点，应选。","易混：涂布层封闭孔隙，涂布纸吸墨性弱于非涂布纸（铜版纸吸墨性应尽量小），「吸墨性强」是错的；本卷判断题还会以同一坑再考。","涂布提高网点还原，印刷效果好，应选。"],"23":["抗张强度是强度性质（静态强度），应选。","耐破度是抗张与伸长率的复合指标，属强度性质，应选。","撕裂度是强度性质（静态强度），应选。","易漏：耐折度同属静态强度四项之一，别漏选。"],"34":["颜料是油墨组分（赋予颜色），所以不是要选的「不包括」项。","连结料是油墨组分（决定流变、干燥），所以不是要选的「不包括」项。","助剂（辅助剂）是油墨组分（调节适性），所以不是要选的「不包括」项。","易混：水性油墨确实含水，但油墨通用组成是颜料＋连结料＋辅助剂，水不是通用组分；问水性油墨溶剂时才选水（本卷另一题的答案）。"],"35":["单张纸胶印油墨靠干性油氧化聚合结膜干燥，正合题意。","易混：凹印靠溶剂挥发干燥；问挥发干燥的版型时才选凹印、柔印。","柔印同凹印，靠溶剂挥发干燥，不是氧化聚合。","UV 印刷靠光固化（光化学干燥），不是氧化聚合。"],"36":["易混：颜料会影响黏度，但「主要由」问的是连结料；颜料的定位是决定色相。","连结料是液相分散介质，赋予流动与转移性能，决定流变性质与黏度。","助剂是调节印刷适性的，量小，不主要决定黏度。","溶剂是连结料体系的组分之一，本题问主要决定部分，答连结料。"],"37":["黏度是流变性的核心指标（流动中内摩擦的特性），正合题意。","色相是颜色属性，不是流变性指标。","易混：光泽度是光学性质；问光学性质时才选它，流变看黏度、屈服值、触变性。","耐光性是耐抗性指标，不是流变性指标。"],"38":["氧化聚合是胶印油墨的干燥方式，不是 UV 油墨的。","渗透干燥是新闻墨一类的干燥方式，不是 UV 油墨的。","UV 光激发光引发剂产生自由基，引发聚合交联固化，即光固化。","易混：挥发干燥是凹印、柔印的干燥方式；UV 干得快靠的是光固化、不是溶剂挥发。"],"39":["颜料赋予油墨颜色，决定色相、透明度、耐光性，正合题意。","易混：提供流动性是连结料的事；问连结料作用时才选它。","促进干燥靠连结料的干燥性能与催干剂，不是颜料的作用。","黏度主要由连结料决定，颜料会影响但不是它的作用定位。"],"40":["易混：胶印油墨是浆状油墨、黏度高，常见不等于稀；问浆状油墨时才选它。","凹印用低黏度液状油墨、靠挥发干燥，是四者中黏度最低的。","丝网油墨是浆状，墨层最厚（20–80μm）、黏度高。","凸印油墨同属浆状油墨，黏度高。"],"41":["触变性是恒定剪切下黏度随剪切时间下降、静置后恢复，看的是时间（假塑性才看剪切速率）。","颜色随温度变化不是触变性的定义，触变讲的是黏度随剪切时间变化。","光泽随角度变化是光学现象，不是触变性。","易混：干燥速度变化不是触变性定义；触变是剪切中变稀、静置恢复的黏度行为。"],"42":["有机溶剂是溶剂型油墨的溶剂，不是水性油墨的。","水性油墨以水为溶剂（分散介质），属水基连结料，安全无毒、绿色环保。","植物油是油型连结料的组分，不是水性油墨的溶剂。","易混：矿物油（油墨油）是树脂型连结料的组分（本卷填空题的答案），不是水性油墨的溶剂。"],"43":["颜色鲜艳程度不是着色力的课程定义，着色力看混合呈色的强弱。","易混：遮盖底色的能力是遮盖力，与着色力正好是一对易互换的概念；问遮盖力时才选它。","着色力是与他色混合时呈现自身颜色的强弱，即赋予承印物颜色的能力。","耐光能力是颜料的耐光性，是另一项性能，不是着色力。"],"44":["电晕放电提高薄膜表面张力、改善油墨附着，是薄膜印前处理。","易混：涂布是纸的加工（制涂布纸）；问涂布纸制法时才选它，薄膜靠电晕。","压光是纸的加工，提高纸面平滑度，不是薄膜印前处理。","施胶是纸取得抗水性能的加工，不是薄膜印前处理。"],"45":["纸张有毛细孔隙、能吸收油墨，属吸收性承印材料。","塑料薄膜表面无毛细孔隙，属非吸收性承印材料，靠挥发或光固化干燥。","纸板同纸类，能吸收油墨，属吸收性承印材料。","易混：宣纸再特殊也是纸、能吸收；问吸收性材料举例时才选它。"],"46":["金属箔表面光滑、无孔隙，油墨难以润湿锚固，所以附着差。","颜色深浅不决定油墨附着，附着靠润湿与二次结合力。","太薄不决定附着差，关键在表面光滑、无孔隙。","易混：导热强是金属的热学性质，与油墨附着无关；附着差的原因只认光滑无孔。"],"47":["按课程资料玻璃常用 UV 油墨，水性油墨不是给出的口径。","玻璃是非吸收性材料，常用 UV 油墨光固化附着。","易混：胶印油墨靠渗透加氧化结膜，在玻璃上站不住；问纸张胶印干燥时才选它。","新闻油墨靠渗透干燥，玻璃无孔隙可渗透，不能用。"],"48":["PE 化学稳定、热封性好，是食品包装最常用的塑料薄膜。","PVC 按课程资料不能用于食品包装，所以不选。","PS 不是课程口径里食品包装最常用的薄膜，所以不选。","易混：PET 多用于瓶与复合膜外层；问瓶用塑料或复合外层时才选它，单层食品包装薄膜最常用的是 PE。"],"49":["液体表面张力小于固体表面张力时才能润湿，即承印物表面张力应高于油墨。","易混：方向正好记反了——低于则不能润湿；电晕处理正是为把薄膜表面张力提上去。","等于不满足「液体小于固体」的润湿条件，不能保证润湿。","润湿程度由接触角衡量，与两者表面张力大小直接相关，不是无关。"],"50":["纸板与纸的划分看定量和厚度，纸板定量、厚度明显大于纸。","颜色上纸与纸板可重叠，不是主要区别。","易混：原料上纸与纸板可重叠（都可用植物纤维）；划分判据只认定量和厚度。","用途上纸与纸板可重叠，不是主要区别。"],"51":["纸张是承印材料，所以不是要选的「不是」项。","塑料是承印材料，所以不是要选的「不是」项。","油墨是转移到承印物上的成像物质，本身不是承印材料，正是要选项。","易混：金属（金属箔、镀铝纸等）也是承印材料，只是附着难、需专用油墨，所以不是要选的「不是」项。"],"52":["易混：木浆是普通纸的原料；合成纸不含植物纤维，问普通纸原料时才选木浆。","合成纸以塑料树脂为主要原料，添加填料或形成孔隙仿纸。","棉纤维是植物纤维，合成纸不含植物纤维，所以不选。","草浆是植物纤维浆，合成纸不用，所以不选。"],"53":["不干胶由面材、胶黏剂、底纸（及膜层）构成，正合题意。","易混：油墨是印上去的，不是材料组成；这一项还缺了胶黏剂。","这一项含油墨且缺底纸，不是材料组成。","这一项含油墨且缺面材，不是材料组成。"],"54":["对：纤维主要沿纵向排列，纵向强度大于横向、伸缩小于横向。","易混：若说横向强度大于纵向才错；横向的特点是伸缩大，不是强度大。"],"55":["易混：涂布强在平滑、光泽，弱在吸墨——涂料层封闭孔隙，吸墨性弱于非涂布纸，这句是错的（与本卷涂布纸多选同一坑）。","错：涂布纸吸墨性比非涂布纸弱，所以原句判错。"],"56":["易混：黏度过高转移差、易拉毛，过低网点扩大、透印，「越高越好」是错的。","错：适性讲匹配，黏度要与版型、纸张、速度相适应、适中才好。"],"57":["对：UV 干燥是光化学固化交联，无溶剂挥发。","易混：靠溶剂挥发干燥的是凹印、柔印油墨，不是 UV 油墨。"],"58":["对：电晕放电氧化表面，提高塑料薄膜表面张力与润湿性（效果随时间衰减）。","易混：若电晕是降低表面张力，油墨更难润湿附着，与处理目的正相反。"],"59":["易混：含水量变化必引起伸缩变形、套印不准（直连平衡含水量），「没有影响」是错的。","错：含水量对套印精度有直接影响，所以原句判错。"],"60":["易混：新闻纸用机械木浆、含木素多、白度低且易发黄；铜版纸有涂料层、白度高，这句说反了。","错：铜版纸白度远高于新闻纸，所以原句判错。"],"61":["易混：普通胶印墨靠渗透加氧化结膜，金属光滑无孔、非吸收，附着与干燥都不行，这句是错的。","错：金属需专用油墨（如 UV、亮光快固型），不能直接用普通胶印墨。"],"62":["易混：pH 越低酸性越强、老化越快、保存越短，且干燥更慢，这句说反了。","错：中性纸更耐久，酸性加速老化，所以原句判错。"],"63":["对（按作业口径）：适度触变使油墨受剪切时变稀转移、转移后黏度恢复，利于墨层稳定流平。","易混：若说触变越强越利于流平才错——触变过强反而阻碍流平，主观题答「适度触变」更稳。"]};
+
+function optBreakHTML(i){var q=Q[i],st=state[i];if(!st)return "";
+if(q.t==="填空"){return '<div class="optBreak"><div class="obHead"><b>易混辨析</b><span>答对也要防近义错答</span></div><div class="obRow '+(st.ok?"right":"pickWrong")+'"><span class="obL">辨</span><div class="obBody"><div class="obOpt">标准答案：'+esc(q.a)+'<span class="obTag '+(st.ok?"ok":"bad")+'">'+(st.ok?"✓ 您答对了":"✗ 您填了「"+esc(st.pick)+"」")+'</span></div><div class="obNote">'+esc(q.x)+"</div></div></div></div>"}
+var notes=OPT[i];if(!notes)return "";
+var ans=ansArr(q),picks=Array.isArray(st.pick)?st.pick:[st.pick];
+var extra=picks.filter(function(x){return ans.indexOf(x)<0});
+var missed=ans.filter(function(x){return picks.indexOf(x)<0});
+var key;
+if(extra.length&&missed.length)key=[missed[0],extra[0]];
+else if(extra.length)key=[ans[0],extra[0]];
+else if(missed.length)key=[missed[0],ans.filter(function(x){return x!==missed[0]})[0]];
+else{var conf=-1;for(var k=0;k<notes.length;k++){if(ans.indexOf(k)<0&&(notes[k].indexOf("易混")>=0||notes[k].indexOf("易漏")>=0)){conf=k;break}}
+if(conf<0){for(var k2=0;k2<notes.length;k2++){if(k2!==ans[0]&&notes[k2].indexOf("易漏")>=0){conf=k2;break}}}
+if(conf<0)conf=ans.length>1?ans[1]:q.o.map(function(_,x){return x}).filter(function(x){return ans.indexOf(x)<0})[0];
+key=[ans[0],conf]}
+function row(oi){var inAns=ans.indexOf(oi)>=0,inPick=picks.indexOf(oi)>=0,cls="",tag="",tc="mut";
+if(inAns&&inPick){cls="right";tag="✓ 正确 · 您选的";tc="ok"}
+else if(inAns){cls=q.t==="多选"?"missed":"right";tag=q.t==="多选"?"✓ 应选 · 您漏选":"✓ 正确答案";tc=q.t==="多选"?"warn":"ok"}
+else if(inPick){cls="pickWrong";tag="✗ 您选的";tc="bad"}
+else tag="✗ 不选";
+return '<div class="obRow '+cls+'"><span class="obL">'+"ABCD"[oi]+'</span><div class="obBody"><div class="obOpt">'+esc(q.o[oi])+'<span class="obTag '+tc+'">'+tag+'</span></div><div class="obNote">'+esc(notes[oi])+"</div></div></div>"}
+var rest=q.o.map(function(_,oi){return oi}).filter(function(oi){return key.indexOf(oi)<0});
+var head=st.ok?"答对了，再防一个易混项":(q.t==="多选"?"漏选与多选，差在这":"您选的与正确答案，差在这");
+var out='<div class="optBreak"><div class="obHead"><b>选项辨析</b><span>'+head+"</span></div>"+key.map(row).join("");
+if(rest.length)out+='<div class="obRest" hidden>'+rest.map(row).join("")+'</div><button class="ghost obToggle" data-obtoggle data-n="'+rest.length+'">展开其余 '+rest.length+" 项辨析 ▾</button>";
+return out+"</div>"}
 var LS="yinshua-cailiao-74-v1";
 var state={},sel={},filter="全部",order=Q.map(function(_,i){return i}),pos=0,flipped=false,pendingFlip=false,resetArm=false,animating=false;
 try{var saved=JSON.parse(localStorage.getItem(LS)||"null");if(saved){state=saved.state||{};filter=saved.filter||"全部";if(Array.isArray(saved.order)&&saved.order.length===Q.length)order=saved.order;pos=saved.pos||0;}}catch(e){}
@@ -239,6 +285,7 @@ function backHTML(i){var q=Q[i],st=state[i];if(!st)return '<p class="q">答完�
 var h="";
 h+='<div class="verdict '+(st.ok?"ok":"bad")+'">'+(st.ok?"答对了 ✓":"答错了 ✗")+'</div>';
 h+='<div class="ansLine">正确答案 <b>'+esc(ansText(q))+"</b>"+(st.ok?"":"　"+esc(pickText(q,st)))+"</div>";
+h+=optBreakHTML(i);
 h+='<p class="pointLine"><b>考点</b>　'+esc(q.p)+" —— "+esc(q.e)+"</p>";
 h+='<p class="relLine"><b>关联</b>　'+q.r.slice(0,3).map(function(r){return esc(r)}).join(" · ")+"</p>";
 h+='<p class="srcLine">答案来源：'+esc(srcOf(q))+"</p>";
@@ -275,6 +322,7 @@ function submitFill(){var v=(fi.value||"").trim();if(!v)return;var norm=v.replac
 if(fb2)fb2.onclick=submitFill;if(fi)fi.addEventListener("keydown",function(e){if(e.key==="Enter")submitFill()});
 var fb=document.getElementById("flipBtn");if(fb)fb.onclick=function(){flipTo(true)};
 var fbb=document.getElementById("flipBackBtn");if(fbb)fbb.onclick=function(){flipTo(false)};
+Array.prototype.forEach.call(card.querySelectorAll("[data-obtoggle]"),function(b){b.onclick=function(){var r=b.parentNode.querySelector(".obRest");if(!r)return;r.hidden=!r.hidden;b.textContent=r.hidden?("展开其余 "+b.getAttribute("data-n")+" 项辨析 ▾"):"收起其余辨析 ▴"}});
 var bn=document.getElementById("backNextBtn");if(bn)bn.onclick=magicNext;
 if(pendingFlip){pendingFlip=false;setTimeout(function(){flipTo(true)},90)}
 document.getElementById("prevBtn").disabled=pos===0;

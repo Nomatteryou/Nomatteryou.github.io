@@ -235,12 +235,106 @@ h1{font-size:22px;margin-bottom:16px}
 .relLine{font-size:12px}
 .srcLine{font-size:12px}
 }
+
+/* ===== 错题本与强化训练 ===== */
+.modeSwitch button{white-space:nowrap}
+.wrongBtn{flex:none;border:1px solid var(--line);background:var(--chip);color:var(--mut);border-radius:99px;padding:4px 11px;font-size:12px;font-weight:800;min-height:28px;white-space:nowrap}
+.wrongBtn.has{border-color:transparent;background:var(--badbg);color:var(--bad)}
+.wbModal{max-width:720px;max-height:88dvh;overflow-y:auto;padding:22px}
+.wbHead{display:flex;align-items:flex-start;gap:12px}
+.wbHead h2{flex:1}
+.wbHead .wbClose{flex:none;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:99px;width:36px;height:36px;min-height:36px;font-weight:900;line-height:1}
+.wbSub{color:var(--mut);font-size:13px;line-height:1.65;margin:0 0 14px}
+.wbControls{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:0 0 16px}
+.wbControls .seg{display:flex;gap:4px;background:var(--chip);border:1px solid var(--line);border-radius:11px;padding:3px}
+.wbControls .seg button{border:0;background:transparent;color:var(--mut);border-radius:8px;padding:6px 12px;font-weight:800;font-size:13px;min-height:32px;white-space:nowrap}
+.wbControls .seg button.on{background:var(--card);color:var(--ink);box-shadow:0 2px 8px rgba(20,32,45,.10)}
+.wbControls .segLabel{color:var(--mut);font-size:13px;font-weight:700}
+.wbControls .spacer{flex:1}
+.wbControls .primary,.wbControls .ghost{min-height:40px;padding:8px 16px}
+.wbControls .wbClear{color:var(--bad)}
+.wbEmpty{background:var(--chip);border-radius:14px;padding:22px 18px;color:var(--mut);line-height:1.75;text-align:center}
+.wbItem{border:1px solid var(--line);border-radius:16px;padding:15px 16px 13px;margin:0 0 11px}
+.wbTop{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-bottom:7px}
+.wbNo{color:var(--mut);font-size:12px;font-weight:700}
+.wbBadge{background:var(--badbg);color:var(--bad);border-radius:99px;padding:2px 9px;font-size:12px;font-weight:800;white-space:nowrap}
+.wbBadge.streak{background:var(--okbg);color:var(--ok)}
+.wbQ{font-size:16px;font-weight:800;line-height:1.6;margin:0 0 8px}
+.wbMeta{color:var(--mut);font-size:13px;line-height:1.7;margin:0}
+.wbMeta b{color:var(--ink)}
+.wbMeta .pickBad{color:var(--bad);font-weight:700}
+.wbMeta .ansOk{color:var(--ok);font-weight:700}
+.wbAns{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.wbActions{display:flex;gap:9px;margin-top:11px}
+.wbActions button{min-height:38px;padding:7px 16px;font-size:14px}
+.wbLine{color:var(--bad);font-size:13px;font-weight:700;line-height:1.65;margin:10px 2px 0}
+.wbLine.okLine{color:var(--ok)}
+@media(min-width:701px){
+.wrongBtn{padding:6px 14px;font-size:13px;min-height:34px}
+.wbModal{padding:28px}
+.wbItem{padding:18px 20px 16px}
+.wbQ{font-size:17px}
+}
+@media(max-width:700px){
+.modeSwitch button{padding:8px 4px;font-size:13px}
+.wbModal{padding:18px 16px;max-height:86dvh}
+.wbControls .primary{flex:1}
+.wbQ{font-size:15px}
+}
+
+/* ===== 选项辨析：逐项展开/折叠，只在卡内滚动，不改卡高、不跳布局 ===== */
+.optNotes{margin-top:16px}
+.optNotesHead{display:flex;align-items:baseline;gap:10px;margin:0 0 10px}
+.optNotesHead b{font-size:15px}
+.optNotesHead span{color:var(--mut);font-size:12px}
+.contrast{border:1.5px solid var(--line);border-radius:14px;padding:13px 15px;margin:0 0 11px;background:var(--card)}
+.contrastGrid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.contrastGrid>div{border-radius:11px;padding:10px 12px;line-height:1.65;font-size:14px}
+.contrast .cBad{background:var(--badbg)}
+.contrast .cOk{background:var(--okbg)}
+.contrastGrid span{display:block;font-size:12px;font-weight:900;margin-bottom:3px}
+.contrast .cBad span{color:var(--bad)}
+.contrast .cOk span{color:var(--ok)}
+.cDiff{margin:11px 1px 0;line-height:1.7;font-size:14px}
+.cDiff b{color:var(--mag)}
+.onList{display:grid;gap:8px}
+.onItem{border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+.onItem.isRight{border-color:var(--ok)}
+.onItem.isPick{border-color:var(--bad)}
+.onHead{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;color:var(--ink);border:0;padding:10px 13px;line-height:1.5;font-size:14px;min-height:44px}
+.onHead .L{flex:0 0 24px;height:24px;font-size:13px;border-radius:50%;background:var(--chip);display:grid;place-items:center;font-weight:900}
+.onItem.isRight .onHead .L{background:var(--ok);color:#fff}
+.onItem.isPick .onHead .L{background:var(--bad);color:#fff}
+.onHead .onOpt{flex:1;min-width:0}
+.onBadge{flex:none;font-size:12px;font-weight:900;border-radius:99px;padding:2px 9px;white-space:nowrap}
+.onBadge.ok{background:var(--okbg);color:var(--ok)}
+.onBadge.bad{background:var(--badbg);color:var(--bad)}
+.onChev{flex:none;color:var(--mut);font-size:13px;transition:transform .2s}
+.onItem.open .onChev{transform:rotate(180deg)}
+.onBody{display:none;padding:0 14px 13px 47px;line-height:1.75;font-size:14px;color:var(--ink)}
+.onItem.open .onBody{display:block}
+@media(min-width:701px){
+.optNotes{margin-top:20px}
+.optNotesHead b{font-size:16px}
+.contrast{padding:16px 18px;border-radius:16px}
+.contrastGrid>div{padding:12px 14px;font-size:15px;line-height:1.7}
+.cDiff{font-size:15px;line-height:1.75}
+.onList{gap:9px}
+.onHead{padding:12px 15px;font-size:15px;min-height:48px}
+.onBody{padding:0 16px 15px 49px;font-size:15px;line-height:1.8}
+}
+@media(max-width:700px){
+.contrastGrid{grid-template-columns:1fr}
+.onBody{padding-left:47px}
+}
+@media(prefers-reduced-motion:reduce){.onChev{transition:none}}
 </style></head><body><main class="wrap">
 <div class="cmyk"><i></i><i></i><i></i><i></i></div>
 <h1>印刷原理与工艺 · 深度复习演练</h1>
-<div class="modeSwitch" role="tablist"><button id="modeQuiz" class="on">刷题演练</button><button id="modeSub">主观题背诵 · 19 题</button></div>
+<div class="modeSwitch" role="tablist"><button id="modeQuiz" class="on">刷题演练</button><button id="modeTrain">强化训练 · 0</button><button id="modeSub">主观题背诵 · 19 题</button></div>
 <div class="topPanel" id="topPanel"><div class="statsRow">
-<div class="stats">已答 <b id="stDone">0 / 103</b><span class="sep">·</span>正确率 <b id="stRate">—</b><span class="sep">·</span>错题 <b id="stWrong">0</b></div>
+<div class="stats">已答 <b id="stDone">0 / 103</b><span class="sep">·</span>正确率 <b id="stRate">—</b><span class="sep">·</span>错题本 <b id="stWrong">0</b></div>
+<button class="wrongBtn" id="wrongBtn" title="查看错题本">错题本 · 0</button>
 <button class="filterToggle" id="filterToggle" aria-expanded="false" aria-controls="filters">筛选 ▾</button></div>
 <div class="filters" id="filters"></div>
 <div class="bar"><i id="barFill"></i></div>
@@ -261,6 +355,18 @@ h1{font-size:22px;margin-bottom:16px}
 <div class="modal"><h2 id="confirmTitle">重新开始？</h2>
 <p>将清空全部累计进度、每题对错与错题记录，回到第一题。此操作无法撤销。</p>
 <div class="row"><button class="ghost" id="confirmCancel">取消，继续刷</button><button class="danger" id="confirmOk">确认重新开始</button></div></div></div>
+
+<div class="modalMask" id="wbMask" role="dialog" aria-modal="true" aria-labelledby="wbTitle">
+<div class="modal wbModal">
+<div class="wbHead"><h2 id="wbTitle">错题本 · 0</h2><button class="wbClose" id="wbClose" aria-label="关闭错题本">✕</button></div>
+<p class="wbSub">答错自动收录，含错次、最近答错时间与当时选的错误项。强化训练只刷错题本，连对 2 次自动移出。</p>
+<div class="wbControls"><span class="segLabel">强化顺序</span>
+<div class="seg"><button id="wbSortCount" class="on">错次优先</button><button id="wbSortRandom">随机</button></div>
+<span class="spacer"></span>
+<button class="ghost wbClear" id="wbClear">清空</button>
+<button class="primary" id="wbTrain">强化训练</button></div>
+<div id="wbList"></div>
+</div></div>
 <div class="toast" id="toast" role="status"></div>
 
 
@@ -271,7 +377,7 @@ h1{font-size:22px;margin-bottom:16px}
 </section>
 <section class="sheet" id="sheet"><h2>答题卡 <span style="color:var(--mut);font-weight:500;font-size:13px">绿=对 红=错 点题号跳转</span></h2><div class="nums" id="nums"></div></section>
 
-<details class="foot"><summary>题源与说明</summary><p>题源：学习通作业 1–5、作业 3 两卷与第一章自测（重复合并；作业 3 待批阅卷无答案，按课程知识给出）。4 道争议题已联网核实定版，解析背面标注来源与不采学习通原答案的理由。主观题 19 题答案逐条对照《印刷原理与工艺-复习资料》《知识点精要》及课程 PPT 原文并标注出处；原工艺流程、数字印刷、网点扩大、阶调再现 4 题在上述资料中无原文依据，已删除。期末 12 月 29 日，先生，加油。</p></details>
+<details class="foot"><summary>题源与说明</summary><p>题源：学习通作业 1–5、作业 3 两卷与第一章自测（重复合并；作业 3 待批阅卷无答案，按课程知识给出）。4 道争议题已联网核实定版，解析背面标注来源与不采学习通原答案的理由。主观题 19 题答案逐条对照《印刷原理与工艺-复习资料》《知识点精要》及课程 PPT 原文并标注出处；原工艺流程、数字印刷、网点扩大、阶调再现 4 题在上述资料中无原文依据，已删除。解析面考点下有逐项「选项辨析」：每项说明该选项是什么概念、何时成立、为何本题对或错，易混项标注它在另一类题里何时是正确答案；选错时先并置对比您选的项与正确项。答错自动收录进错题本（与答题进度一起保存在本机浏览器），强化训练只刷错题本、连对 2 次自动移出。期末 12 月 29 日，先生，加油。</p></details>
 </main>
 <script>
 var Q=[];
@@ -391,25 +497,395 @@ j(AT,C1,"纸张掉毛掉粉附着在橡皮布上，会使其亲水性提高、�
 j(AT,C1,"墨辊采用软硬交替排列。",0,"墨辊排列",["软硬交替利于匀墨","胶辊内耗小","串墨辊轴向串动","着墨率"],Rink,"软硬交替+串动是匀墨的两大结构手段。","墨辊软硬交替排列，配合串墨辊轴向串动，使油墨分配均匀。");
 var LS_KEY="yinshua-yuanli-progress-v1";
 var state={}, filter="全部", order=Q.map(function(_,i){return i}), pos=0, viewList=[];
+/* 错题本：{题号:{count错次,lastWrongAt最近答错时间,lastPick当时错误项(简答为null),streak强化连对,addedAt收录时间}} */
+var wrongBook={}, trainMode=false, trainSort="count", trainQueue=[], trainAttempt={}, savedQuiz=null;
+/* ===== 选项辨析：逐项一句话——该选项是什么概念/何时成立、为何本题对或错；
+   易混项标注它在另一类题里何时是正确答案。依据现有考点、关联、易错与课程资料拓展，
+   资料未载的干扰项明说未载，不编造。键为全卷题号，简答题无此项。 ===== */
+var ON={
+1:["含义说反了：表面张力是单位长度上的收缩力，表面过剩自由能是增加单位面积的可逆功，物理含义不同；单位写法 N/m 与 J/m² 不同但量纲等价，所以「单位不同」也不成立。",
+"单位判断对了、含义判断错了：两者量纲等价可视为单位相同，但一个是力、一个是功，含义并不相同。",
+"正确：数值相等、含义不同、单位相同（N/m 与 J/m² 量纲等价，1 J/m²=1 N/m），三点全对。",
+"最易选错的一项：含义不同说对了，但把单位写法不同误作单位不同；问「两者单位写法」时 N/m 与 J/m² 才是两个写法，问单位是否相同则相同。"],
+2:["正确：润湿是固体表面气体被液体取代，固-气界面变为固-液界面，印刷中即气体被油墨或水取代。",
+"方向正好反了：液体被气体取代是干燥/去润湿的方向；若题干问「液体从固体表面退去」才轮到它。",
+"主客体全错位：被取代的是固体表面的气体，不是液体表面的气体，固体也不会去取代气体。",
+"同理错位：润湿里固体是被润湿的基底，不会被气体取代；记住「液体赶走固体表面的气体」。"],
+3:["正确：升温使分子热运动加剧、表面收缩倾向减弱，γ 下降，水由 10℃ 的 7.42 降到 100℃ 的 5.89（×10⁻² N/m）。",
+"方向反了：升温不会使 γ 增加；若题干换成「温度降低」或「加入无机盐」，γ 增加才可能成立。",
+"γ 随温度明显变化，不是常量；「不变」只适用于题干明确说温度不变的其他量。",
+"关系是确定的单调下降，不是不可知；选它多半是把表面活性剂等其他因素混了进来。"],
+4:["正确：题干限定「能润湿」（θ<90°），cosθ′=R′·cosθ 使 θ′ 更小、润湿更好，PS 版砂目粗化亲水正是此理。",
+"这是 θ>90°（不润湿）时的结论：越粗糙越不润湿；换一道问憎液表面的题，它就是正确答案。",
+"粗糙度通过 R′>1 实际改变接触角，不是无影响；砂目磨损后亲水下降就是反证。",
+"在 θ<90° 前提下结论确定；只有题干不给 θ 与 90° 关系时，才谈得上不能确定。"],
+5:["水是极性说对了，但油墨连结料是带弱极性的非极性分子，两者都极性就解释不了油水不相溶。",
+"油墨非极性说对了，但水是强极性且含氢键，这也是水 γ 大（7.2×10⁻² N/m）的原因。",
+"顺序颠倒项：把水与油墨的极性互换了；若题干先问油墨后问水，非极性、极性才是正确顺序。",
+"正确：水强极性、油墨连结料弱极性非极性，极性差异是油水不相溶与选择性吸附的分子基础。"],
+6:["正确：θ<90° 为润湿，θ 越小液滴摊得越开、润湿性越好，θ=0° 时完全铺展。",
+"方向反了：θ 越大越不润湿；若问 θ>90° 且继续增大，润湿性变差才成立。",
+"θ 是润湿性的直接判据，变化必然带动润湿性变化，不存在不变。",
+"判据明确：θ 小好、θ 大差、90° 为界，不是不确定。"],
+7:["正确：γSG 越大，cosθ=(γSG−γSL)/γLG 越大、θ 越小，越容易润湿，氧化铝高能表面亲水即此理。",
+"方向反了：难润湿对应的是低能表面，如图文部分感光树脂对水而言；问图文为何疏水时才用低能解释。",
+"γSG 直接出现在润湿方程里，是决定 θ 的三量之一，不可能不影响；记住高能表面「渴望」被液体覆盖来降低能量。"],
+8:["降油墨 γ 改善的是油墨对图文的润湿，与空白亲水无关；问「提高图文着墨」时降油墨 γ 才沾边。",
+"正确：降低润湿液 γLG 使 θ 减小、空白润湿性提高，还可减少润湿液用量，酒精润湿液即降到 4.0–5.0×10⁻² N/m。",
+"方向反了：印版空白要做的是提高表面能 γSG，不是降低；固体表面张力越大越好润湿（上一题）。",
+"橡皮布要的是亲油拒水，降其表面张力不解决空白润湿；它对应的是录音考点 1 的橡皮布要求。"],
+9:["空白亲墨是起脏的表现，不是正常状态；亲墨的是图文部分，下一题问的正是它。",
+"正确：空白部分氧化铝砂目亲水拒墨，先供水形成水膜，靠油水相斥抵制油墨。",
+"氧化铝是高能表面、对水和油墨本身无选择性，但印刷中靠先供水完成选择性吸附，实际表现为亲水拒墨，不能选水墨都亲。",
+"空白明确亲水，「都不对」不成立；争议题已核实，个别卷标水、墨是混淆了高能表面润湿与选择性吸附。"],
+10:["正确：图文部分重氮感光树脂与油墨结构相似，只润湿油墨、有选择性，亲油疏水。",
+"亲水的是空白部分；图文与空白是镜像关系，问空白时 B（水）才是答案。",
+"图文有选择性、只亲油，不存在水墨都亲；水墨都亲混淆的是空白氧化铝的无选择性。",
+"图文明确亲墨，「都不对」不成立。"],
+11:["平版胶印是长墨路多辊输墨，靠墨辊系统匀墨着墨，不用网纹辊计量传墨。",
+"凹版是版辊浸入墨斗起墨、刮刀刮去空白多余油墨（浸湿着墨），不用网纹辊。",
+"正确：柔性版短墨路，靠网纹辊网穴容积计量、均匀传墨，作业 3 还会再考一次。",
+"丝网靠刮墨板挤压油墨透过网孔漏印，没有网纹辊传墨环节。"],
+12:["沾湿是液体与固体接触、气-固界面变液-固界面，看的是附着；问平印中水能否附着空白时才对应沾湿。",
+"浸湿是固体浸没于液体，凹印版辊上墨、柔印网穴着墨属浸湿；油墨转移成膜不是浸没。",
+"正确：油墨在印版/承印物表面扩展成膜属铺展，铺展系数 S=γSG−γLG−γSL≥0 时自发铺展。",
+"三类附着必居其一，本题是铺展，「都不对」不成立。"],
+13:["正确：油墨连结料 γ 为 3.0–3.6×10⁻² N/m，约为水的一半。",
+"数值对、指数错：×10⁻³ 小了一个数量级，指数 −2 是易错点，三个数油墨 3.0–3.6、润湿液 4.0–5.0、水 7.2 都是 ×10⁻²。",
+"7.2×10⁻² 是水的 γ；问水的表面张力时它才是正确答案（下一题）。",
+"数值与指数双错：7.2 对应水、指数应为 −2，两个陷阱叠加的一项。"],
+14:["3.0×10⁻² 是油墨连结料 γ 的下限；问油墨 γ 时 3.0–3.6×10⁻² 才对。",
+"正确：水强极性加氢键，γ 约 7.2×10⁻² N/m（20℃ 约 7.27×10⁻²）。",
+"3.6×10⁻² 是油墨 γ 的上限，同样是把油墨的数安到了水头上。",
+"数值对、指数错：7.2 没错但应为 ×10⁻²，写成 ×10⁻³ 就小了十倍。"],
+15:["cosθ 跟错了量：cosθ 永远跟着液体 γL，不跟着 γSL；此式把 γL 与 γSL·cosθ 的位置写反了。",
+"等式左边应是固体表面张力 γS，不是 γL；γL 是被 cosθ 乘的那个量。",
+"左边应是 γS 而非 γSL，且 γSL 不带 cosθ；记住变形版 cosθ=(γS−γSL)/γL 最不易错。",
+"正确：γS=γSL+γL·cosθ（下标完整写 γSG=γSL+γLG·cosθ），是三相交界处的力平衡。"],
+16:["正确：Wa=γL(1+cosθ)，θ 越小 Wa 越大、润湿越好。",
+"符号反了：γL(1−cosθ) 不是 Wa；铺展系数 S=γL(cosθ−1) 才是带负号的那一个，两式别混。",
+"乘的应是液体 γL 不是固体 γS；Wa 由 γS+γL−γSL 代入润湿方程化简得到 γL(1+cosθ)。",
+"乘的不是 γSL；γSL 在推导中被消去，剩下的只有 γL 与 cosθ。"],
+17:["不润湿对应 θ>90°；θ=0° 是润湿的极端好，不是极端差。",
+"部分润湿对应 0°<θ<90° 的一般润湿；θ=0° 已越过部分润湿、到达完全铺展。",
+"只说润湿不算错但不够准：θ<90° 都叫润湿，θ=0° 特指完全润湿（铺展），单选要选最准确的一项。",
+"正确：θ=0° 液体在固体表面完全铺展、固体被完全润湿，此时 S≥0。"],
+18:["润湿对应 θ<90°；θ>90° 已越过 90° 界限，结论反转。",
+"完全润湿对应 θ=0°，与 θ>90° 正好是两个极端。",
+"正确：θ>90° 液体不润湿固体，该固体称憎液固体，此时表面越粗糙越不润湿。",
+"θ>90° 明确不润湿，「都不对」不成立。"],
+19:["油墨 γ 只有 3.0–3.6×10⁻²，是四者中偏小的；问最小或问油墨数值时才轮到它。",
+"正确：水 7.2×10⁻² N/m 最大，强极性加氢键使然。",
+"酒精的作用正是降低水的 γ，自身 γ 低于水；它是润版液降 γ 的手段，不是最大者。",
+"润版液加了酒精/表面活性剂，γ 已降到 4.0–5.0×10⁻²，低于纯水；问润版液 γ 数值时这个区间才是答案。"],
+20:["油水相溶与平版原理正好相反：若相溶，图文空白就分不开了。",
+"正确：平版图文空白同平面，靠油水不相溶与选择性吸附区分图文/空白。",
+"静电吸附是静电成像（激光打印）等数字印刷的原理，问数字印刷时它才是答案。",
+"压力是各印刷方式转移油墨的共同条件，不是平版区别于凸/凹/孔版的特征原理。"],
+21:["正确判对：油墨 γ 确为 3.0–3.6×10⁻² N/m，课件原文如此，学习通判错与课件矛盾、已核实不采。",
+"判错多半是把油墨的数记成了水的 7.2 或指数记成 ×10⁻³；命题数值与指数都对，应判对。"],
+22:["判对是把浸湿误作沾湿：沾湿只是液体附着固体表面，版辊整个浸入墨斗是浸没。",
+"正确判错：凹版版辊浸入墨斗、凹穴被油墨浸没着墨属浸湿，柔印网穴着墨同理。"],
+23:["正确判对：阿拉伯胶在非图文部分成膜，把高能氧化铝表面变为低能高分子表面，阻止气体与油污吸附，上机用水溶解除去。",
+"判错多半以为阿拉伯胶保护图文；它保护的是空白亲水层，不擦则空白易吸附油污起脏。"],
+24:["判对是把两种辊的问题弄反：铁质亲油性差、易吸附水珠脱墨，铜质亲油较好。",
+"正确判错：铜比铁亲油好，只是易氧化或与硫反应后亲油性下降；命题把优劣说反了。"],
+25:["正确判对：橡皮布非极性橡胶亲油，要求最大限度吸附转移油墨、最小限度吸附水分，录音开场第一句。",
+"判错多半只记前半句漏了后半句；纸粉堆积使亲水上升正是违背这一要求，后面第 102 题还会考。"],
+26:["沾湿是液体附着固体表面，渗透发生在纸张孔隙内部，不是表面附着。",
+"正确：连结料沿纸张毛细管孔隙渗透，分自由渗透与加压渗透，深度与压力、时间平方根成正比、与黏度平方根成反比。",
+"铺展是油墨在表面扩展成膜；渗透是向纸内钻，两者一个横向一个纵向，别混。",
+"浸湿是固体浸没于液体（凹印上墨），纸张吸墨不是浸没。"],
+27:["平滑度影响纸墨接触与转移（k 值），不决定吸收；问转移好坏时平滑度才是关键因素。",
+"白度是光学性质，与吸收无关，资料未载白度影响吸收性。",
+"正确：孔隙越多越大、润湿性越好，吸收越强、渗透越深；透印多见于孔隙多的非涂料纸。",
+"厚度影响的是透印是否穿透到背面等表象，吸收强弱本身由孔隙结构决定。"],
+28:["方向反了：黏度大流动阻力大、渗透慢；提高黏度正是预防透印的手段。",
+"正确：渗透深度与黏度平方根成反比，黏度越大渗透越慢。",
+"黏度是渗透公式中的直接变量，不可能无关。",
+"先快后慢描述的是渗透随时间减速的过程，不是与黏度的关系，答非所问。"],
+29:["正确：加压渗透深度与压力平方根近似成正比，压力增大渗透增加，减小压力可减轻透印。",
+"方向反了：压力是把连结料往纸里压的，增大只会渗得更深。",
+"压力是加压渗透的直接变量，变化必然带动渗透变化。",
+"关系确定：压力大渗透深、压力小渗透浅，不是不确定。"],
+30:["正确：表面强度差时纤维/涂料被油墨剥离即拉毛（剥纸），油墨太粘也会引发，减轻靠高表面强度纸、降黏度粘性。",
+"透印是连结料渗穿纸张到背面，多见非涂料纸、黏度太低时；问低黏度故障时它才是答案。",
+"粉化是涂料纸颜料留表面、一擦脱落，源于连结料渗走比例失调，与表面强度差不是一回事。",
+"三者成因各异：拉毛撕纸面、透印渗穿、粉化留颜料，不能全选。"],
+31:["正确：新闻纸非涂料、孔隙多吸收强，靠连结料渗透干燥固着。",
+"铜版纸是涂料纸、吸收弱，主要靠氧化结膜等干燥；问氧化结膜适用纸时它与胶版纸才沾边。",
+"塑料薄膜无吸收孔隙，不可能靠渗透干燥，须用光固化等与承印物匹配的方式。",
+"金属箔同样无吸收，渗透干燥无从谈起。"],
+32:["新闻纸走渗透干燥，吸收太强不靠氧化结膜；上一题问的正是它。",
+"正确：胶版纸吸收适中，干性油与氧作用氧化聚合结膜干燥，燥油催干，pH 过低会延缓。",
+"瓦楞纸吸收性强、偏渗透干燥，资料未载其以氧化结膜为主。",
+"宣纸吸收性极强，资料未载其用于氧化结膜干燥油墨，此项为凑数干扰。"],
+33:["正确：UV 油墨靠紫外光引发光引发剂聚合交联、瞬间固化，无溶剂挥发，适于薄膜等。",
+"氧化结膜是胶版纸/铜版纸普通油墨的干燥方式，问胶版纸油墨时它才是答案。",
+"渗透是新闻纸油墨的干燥方式，与 UV 的光引发机理无关。",
+"挥发干燥靠溶剂挥发，UV 油墨无溶剂挥发这一环节。"],
+34:["拉毛是黏度/粘性太高或纸面强度差时撕纸面；黏度两头出事，太高拉毛、太低透印。",
+"堆墨多与油墨转移不良、墨辊状态等有关，资料未载低黏度直接致堆墨，本题指向渗透过深。",
+"正确：黏度太低连结料渗透过深易透印，墨色也易浅淡、网点扩大。",
+"粉化是涂料纸连结料渗入过多、颜料留表面；与低黏度渗透有关联，但本题在非涂料语境下首选透印，粉化问的是涂料纸。"],
+35:["正确：纸张吸水伸长、尺寸不稳，多色套印不准；水量过大还会加重乳化、降低光泽。",
+"拉毛源于表面强度差或油墨太粘，含水过高不是其直接成因。",
+"透印源于连结料渗透过深（黏度低、压力大），与纸张含水量不是直接对应关系。",
+"粉化源于涂料纸渗透失衡，与含水量过高无直接对应。"],
+36:["方向反了：黏度大内摩擦大、流动性差；升温降黏后流动性才增加。",
+"正确：黏度与流动性基本反向，黏度越大流动性越差。",
+"黏度本就是流动阻力的量度，两者必然相关。",
+"关系确定反向，不是不确定。"],
+37:["正确：转移率 f=y/x×100%，x 为印版墨量、y 为转移到纸上的墨量，理想 f=50%。",
+"分母错：墨斗墨量不是转移的起点，转移发生在印版到承印物之间。",
+"这是墨辊到印版的供墨环节，不是转移率；转移率只看版上墨有多少转到纸上。",
+"定义明确，「都不对」不成立；另有转移系数 e=y/(x−y) 别与 f 混。"],
+38:["压力直接影响接触与转移，压力不足墨色浅、残缺，它是影响因素、不能选。",
+"平滑度决定接触平服参数 k，平滑度高转移好，它是影响因素。",
+"正确（不包括它）：颜色是光学属性，转移看流变与接触，颜色本身不决定转移率。",
+"黏度粘着性大则 f 小，黏度是流变因素中的影响项。"],
+39:["正确判对：平滑度高纸墨接触平服、k 大，转移越好，铜版纸 f 最大约 60%。",
+"判错多半把平滑度与吸收性混了：吸收强不等于转移好，平滑度低才需加压补偿接触。"],
+40:["判对是中了「越大越好」陷阱：黏度过大 f 下降、易拉毛。",
+"正确判错：黏度太高拉毛、太低透印，适性好是与纸张、速度、压力相匹配。"],
+41:["判对同样是绝对化陷阱：压力偏大网点严重扩大甚至糊版。",
+"正确判错：偏小墨色浅图文残缺、偏大糊版、不稳出墨杠，应取 f–Pd 曲线 CD 工作段并保持稳定。"],
+42:["判对把吸收与光泽关系弄反：吸收强连结料渗走、颜料留表面，光泽反而低。",
+"正确判错：光泽高的是表面平滑、吸收适中的涂料纸；吸收过强墨色发暗甚至粉化。"],
+43:["正确判对：触变性使油墨墨斗中稠厚不流淌、受剪变稀易转移、印后迅速恢复稠度防透印。",
+"判错多半以为变稀是不稳定；触变是可逆的剪切变稀，正是印刷需要的「该稀时稀、该稠时稠」。"],
+44:["正确判对：升温使黏度与粘性减小、流动性增加，表面张力也同方向下降。",
+"判错与事实相反；但要注意升温降黏的副作用：网点扩大、更易乳化、胶辊老化。"],
+45:["判对是绝对化陷阱：干燥太快会在墨辊/印版上干结、叠印晶化后色难附着。",
+"正确判错：太快晶化糊版、太慢蹭脏透印，干燥速度须与纸张、色序、叠印方式匹配。"],
+46:["只说了供墨的部件，漏了匀墨与着墨两部分，不完整；墨斗与墨辊只是系统的一部分。",
+"正确：输墨系统分供墨（给墨）、匀墨（分配）、着墨三部分，油墨行程给墨→分配→转移。",
+"水辊属润湿系统，不在输墨系统内；把水辊算进来是系统边界混淆。",
+"印版与橡皮布是印刷部件，不是输墨系统组成部分。"],
+47:["正确：着墨辊是最后一棒，直接向印版供墨，着墨系数 Kd=A着/A版 越大着墨越均匀。",
+"匀墨是匀墨辊/串墨辊的事；现代胶印前两根着墨辊主供墨、后两根主匀墨，但着墨辊本职是供墨。",
+"储墨是墨斗及匀墨系统的功能，着墨辊不储墨。",
+"传水是水辊（润湿系统）的事，与着墨辊无关。"],
+48:["正确：润湿装置向空白部分供润湿液形成水膜防脏版，并补亲水层、控版面温度，先供水后供墨。",
+"对象反了：图文部分亲油疏水，供水到图文只会破坏着墨。",
+"清洗印版不是润湿装置的本职；它的本职是供水形成水膜抵制油墨。",
+"控版面温度只是润湿液的附带作用之一，不是装置的主要作用，单选要选供水防脏。"],
+49:["平衡不是水量等于墨量的等量关系；水与墨的量本就不等，平衡指动态抗衡状态。",
+"正确：以最小供液量与印版墨量相抗衡，乳化油墨中润湿液占 15%–26%、形成轻微油包水型。",
+"水量大于墨量不是定义；水偏大是乳化故障的方向，不是平衡本身。",
+"水量小于墨量也不是定义；水偏小是起脏糊版的方向，平衡在两者之间取最小水量。"],
+50:["正确：水量过大加重油墨乳化，墨色浅淡、光泽下降、干燥慢、套印不准，版面水汪汪反光强。",
+"糊版（空白起脏）是水量过小的故障，下一题问的正是它，水大水小成对记。",
+"拉毛源于表面强度差或油墨太粘，不是水量过大的直接故障。",
+"透印源于连结料渗透过深，与水量过大无直接对应。"],
+51:["乳化是水量过大的故障，上一题的答案；水小不会加重乳化。",
+"正确：水量过小空白水膜不足，油墨向空白浸润，出现起脏、糊版。",
+"粉化是涂料纸渗透失衡，与水量过小无直接对应。",
+"透印是渗透过深问题，与水量过小无直接对应。"],
+52:["正确：一印版、一橡皮、一压印滚筒，油墨版→橡皮→纸，间接印刷。",
+"两印版一橡皮不是胶印三滚筒的基本构成，资料未载此种构成。",
+"一印版两橡皮同样不是基本构成；三滚筒各司其职：版、橡皮、压印。",
+"构成明确，「都不对」不成立。"],
+53:["正确：橡皮布承接印版油墨并转移到承印物，是间接印刷的中转站，包衬变形也是压力来源。",
+"供墨是输墨系统（墨斗、墨辊）的事，橡皮布不供墨。",
+"供水是润湿装置的事；橡皮布恰恰要最小限度吸附水分。",
+"压印由压印滚筒承担；橡皮布参与压印接触，但其作用定位是转移油墨。"],
+54:["正确：包衬靠自身变形产生并调节印刷压力，P=E·(λ/δ)，分硬性、中性、软性。",
+"供墨是输墨系统的事，包衬不供墨。",
+"供水是润湿装置的事，包衬不供水。",
+"清洗不是包衬功能；包衬厚度一变，压缩量 λ 与压力就变。"],
+55:["正确：压力靠滚筒中心距与包衬厚度（压缩量 λ）调节，平版常用 λ 与压印宽度 b 间接表示。",
+"改变墨量调的是墨色深浅，不调压力。",
+"改变水量调的是水墨平衡，不调压力。",
+"速度影响所需压力大小（速度快需加大压力补偿），但调节压力的手段是中心距与包衬，不是改速度。"],
+56:["纸张吸水变形是套印不准的真实原因，它是包括项、不能选。",
+"中心距/包衬不当造成传纸与压印误差，是包括项。",
+"正确（不包括它）：油墨颜色不影响几何位置，套印不准看的是变形、定位、传纸误差。",
+"输纸不稳造成定位误差，是套印不准的包括项。"],
+57:["正确判对：油墨先由印版转橡皮布、再转承印物，有中转即间接印刷。",
+"判错多半以为平版就是直接印刷；平版加橡皮布才是胶印，间接性来自橡皮布中转。"],
+58:["判对是绝对化陷阱：pH 过低腐蚀 PS 版、使催干剂失效干燥变慢。",
+"正确判错：pH 控制在 4.5–5.5 区间，过低腐蚀干燥慢、过高破坏图文亲油层加重乳化。"],
+59:["正确判对：酒精把润湿液 γ 降至 4.0–5.0×10⁻² N/m，改善空白铺展、减少用水与乳化，挥发还降温。",
+"判错与事实相反；酒精润湿液的全部意义就是降 γ，乙醇浓度约 12%–21%。"],
+60:["判对是绝对化陷阱：硬度过大接触不良，匀墨反而差。",
+"正确判错：墨辊软硬交替排列、胶辊内耗小防发热，硬度适中才匀墨好，第 103 题还会考排列。"],
+61:["正确判对：速度提高纸墨接触时间减少、转移率下降，需加大压力补偿接触，录音影响因素之一。",
+"判错忽略了接触时间：速度越快越要靠压力把接触补回来。"],
+62:["判对把「有一定粗糙度」推成越粗越好：过粗网点变形、堆积纸粉，转移反而变差。",
+"正确判错：橡皮布要求表面平整、吸墨性好、硬度适中（肖氏 70°–80°），粗糙有度。"],
+63:["正确判对：水多乳化墨色浅、水少起脏糊版，水墨平衡直接决定胶印质量，是第四章的纲。",
+"判错低估了水墨平衡地位；乳化不可避免且必须，平衡控制是胶印质量控制关键。"],
+65:["凸起是凸版图文的特征；问凸版结构时它才是答案，凹版正好相反。",
+"正确：凹版图文凹下贮墨、空白凸起刮净，墨层厚层次丰富，压力最大。",
+"同平面是平版的特征，靠亲油亲水区分；凹版靠高低差。",
+"网孔是孔版（丝网）图文的构成，靠漏印转移。"],
+66:["书刊正文以平版胶印为主；凹版制版成本高，不适合书刊正文这类产品。",
+"正确：凹版墨层厚、色彩饱满、耐印力高，多用于包装薄膜、钞票证券等长版精细产品。",
+"报纸以平版（轮转胶印）为主，凹版成本与速度都不匹配。",
+"办公文件批量小，凹版制版贵、适长版，资料未载其为凹版应用。"],
+67:["正确：版辊浸墨后刮墨刀刮去空白凸起处多余油墨，只留凹穴内油墨待转移。",
+"供墨靠版辊浸入墨斗起墨（浸湿），刮刀不供墨。",
+"匀墨是胶印墨辊系统的事，凹版没有匀墨辊环节。",
+"压印由压印滚筒承担，刮刀只负责刮净空白。"],
+68:["金属版是凹版版辊等硬版的印象；柔版恰恰以柔软弹性为特征。",
+"正确：柔性版为感光树脂凸版，弹性大，配网纹辊短墨路，印刷压力最小。",
+"石版是平版的早期形态，靠油水不相溶，不是柔版版材。",
+"丝网是孔版版材，靠网孔漏印，与柔版凸版结构不同。"],
+69:["长墨路是胶印输墨的特征；柔版是短墨路，作业曾把长墨路判对，原理别记反。",
+"正确：柔版由网纹辊网穴计量供墨，短墨路，墨量控制精确，与第 11 题同一考点。",
+"喷墨是无版数字印刷的供墨方式，柔版仍是印版印刷。",
+"水辊是平版润湿系统的部件，柔版不用润版液。"],
+70:["油水不相溶是平版原理；丝网图文空白靠网孔与感光胶封堵区分。",
+"正确：图文为网孔、空白感光胶封堵，刮墨板挤压使油墨透过网孔漏印，墨层最厚。",
+"静电吸附是静电成像数字印刷的原理。",
+"凹穴贮墨是凹版原理；丝网贮墨靠网孔与墨层漏印，不是凹穴。"],
+71:["正确：丝网版面柔软可贴合曲面，墨层厚遮盖强、承印材料广泛，适合曲面与异形件。",
+"高速报纸是轮转平版的领域，丝网速度较慢，优势在承印物适应性不在速度。",
+"钞票是凹版的典型应用，墨层厚层次丰富。",
+"书刊正文以平版为主，丝网不适合大批量书刊。"],
+72:["正确：凸版图文凸起着墨、空白下凹不着墨，靠高低差区分，柔版属凸版。",
+"凹下是凹版图文特征，与凸版正好镜像。",
+"同平面是平版特征，靠化学亲油亲水区分。",
+"网孔是孔版图文构成，靠漏印。"],
+73:["正确判对：平版图文空白几乎同平面，靠亲油亲水与油水不相溶区分，这是「平」字的含义。",
+"判错是把平版与凸凹版的高低差结构混了；平版没有高低差。"],
+74:["正确判对：凹版凹穴贮墨量大，墨层明显厚于平版（约 1 μm），色彩饱满。",
+"判错低估了凹穴贮墨量；墨层排序孔版最厚、凹版次之、平版最薄。"],
+75:["正确判对：丝网靠网孔漏印，墨层为四大版式中最厚，遮盖力强。",
+"判错多半以为凹版最厚；凹版厚但不及孔版，最厚的是孔版。"],
+76:["正确判对：凹版压力最大、柔版最小、胶印与丝网居中，录音原话，柔版靠版材弹性轻压即可。",
+"判错与录音考点 14 相反；排序记牢：凹最大、柔最小。"],
+78:["无需印版是数字印刷的真实特点，是包括项、不能选。",
+"可变数据是数字印刷区别于传统印刷的核心特点，是包括项。",
+"按需印刷、一张起印是数字印刷特点，是包括项。",
+"正确（不包括它）：数字印刷单张成本高，大批量时高于传统印刷，赢在短版与可变，不在长版成本。"],
+79:["喷墨是另一种数字印刷方式，靠喷射液态墨；静电成像靠墨粉吸附。",
+"正确：光导体充电曝光形成静电潜像，吸附干式墨粉显影，再转印定影。",
+"热转印靠热量转移色料，不是静电成像的原理，资料未展开其细节。",
+"油水不相溶是平版原理，与数字印刷无关。"],
+80:["固体墨粉是静电成像用的；喷墨与静电成像的耗材状态正好一液一固。",
+"膏状是传统印刷油墨的印象；喷墨油墨须能经喷头喷射，是液态。",
+"正确：喷墨将液态油墨经喷头（压电/热发泡）喷射到承印物，无需印版。",
+"粉末对应墨粉，仍是静电成像的耗材，不是喷墨。"],
+81:["正确：CTP 是 Computer to Plate，计算机直接制版，免胶片但仍需印版。",
+"计算机直接印刷指的是无版数字印刷；CTP 的 P 是 Plate（印版），不是 Print。",
+"数字打样是印前打样环节，与直接制版是两回事。",
+"色彩管理管颜色一致性（下一题），不是 CTP 的含义。"],
+82:["提高速度不是色彩管理的目的，它管的是颜色准不准。",
+"降低成本不是其目的；色彩管理甚至需要投入设备与流程。",
+"节省油墨不是其目的，资料未载此说。",
+"正确：通过 ICC 特性文件使扫描、显示、打样、印刷颜色一致可控，所见即所得。"],
+83:["正确：质量评价看墨色密度、套印精度、网点扩大与阶调、表面缺陷等印品本身指标。",
+"纸张价格是成本问题，不评价印品质量。",
+"印刷速度是生产效率，不评价印品质量本身。",
+"机器型号是设备信息，质量看印出来的产品，不看型号。"],
+84:["正确：网点扩大率是印刷后网点面积相对版上面积增加的比例，压力过大、墨量过大会加重，阶调变暗。",
+"扩大的是面积不是数量，网点个数不变、每个变大。",
+"颜色变化是色彩再现问题，不是网点扩大的定义。",
+"定义明确，「都不对」不成立。"],
+85:["颜色复制是色彩再现，管色相饱和度；阶调管明暗，两者别混。",
+"正确：阶调再现是原稿明暗层次的复制，靠网点面积变化实现，高光暗调细节都在其中。",
+"文字复制不是阶调的定义，文字是图文内容而非层次。",
+"大小复制是缩放问题，与明暗层次无关。"],
+86:["正确判对：数字印刷无制版费用、一张起印，适合短版与按需，长版则不经济。",
+"判错把数字与传统的适用批量弄反：短版找数字，长版找传统。"],
+87:["正确判对：喷墨直接喷射液态油墨成像，无需印版，还可变数据。",
+"判错多半与 CTP 混了：CTP 要制版，喷墨与静电成像才无版。"],
+88:["原稿是五大要素之一，是包括项、不能选。",
+"印版是五大要素之一（数字印刷无版是其例外特点），是包括项。",
+"承印物是五大要素之一，是包括项。",
+"正确（不包括它）：五要素是原稿、印版、印刷机械、承印物、油墨，车间只是场所。"],
+89:["按内容分文字/图像是真实分类维度，但只选它不完整。",
+"按色彩分彩色/黑白是真实维度，同样不完整。",
+"按载体分纸质/电子是真实维度，仍不完整。",
+"正确：分类维度不同可以同时成立，内容、色彩、载体三维都算。"],
+90:["正确：承印物是接受图文的材料，以纸张为主，也包括薄膜、金属、织物等。",
+"油墨是转移图文的材料，是五大要素中的另一项，不是被印的承印物。",
+"印版是承载图文的工具，不是接受图文的承印物。",
+"橡皮布是转移中介，不是最终接受图文的承印物。"],
+91:["正确：印刷是使用印版或其他方式将图文信息转移到承印物上的工艺技术，「其他方式」涵盖数字印刷。",
+"复印是办公复制方式，不是印刷的定义。",
+"打印是数字输出的一种说法，范围小于印刷定义。",
+"书写是人工记录，不涉及图文信息转移工艺。"],
+92:["造纸术改进者是东汉蔡伦；毕昇与蔡伦别互换。",
+"正确：北宋毕昇发明泥活字印刷术。",
+"雕版印刷早于毕昇，不是他发明的；他发明的是活字。",
+"胶印是近现代平版间接印刷，与毕昇无关。"],
+93:["毕昇发明泥活字在先，但现代铅活字印刷术的发明者是古登堡，两题问法不同、答案不同。",
+"蔡伦改进造纸术，与铅活字无关。",
+"正确：15 世纪德国古登堡发明铅活字印刷术，被视为现代印刷术开端，晚毕昇约四百年。",
+"王选是汉字激光照排的代表人物，是现代印前技术，不是铅活字发明者。"],
+94:["正确：按印版形式分平版、凹版、凸版、孔版四大版式，结构原理各异。",
+"单色与多色是按颜色数分类，不是按印版形式。",
+"书刊与包装是按产品用途分类。",
+"传统与数字是按有版无版/工艺时代分类；题干限定「按印版形式」是关键。"],
+95:["纸盒等包装用平版是真实应用，但只选它不完整。",
+"薄膜包装用凹版是真实应用，同样不完整。",
+"标签等用柔版（凸版）是真实应用，仍不完整。",
+"正确：包装材料多样，平版、凹版、柔版都有应用，按承印材料与批量选择。"],
+96:["正确判对：印刷实现图文信息大量复制与传播，是信息传播的重要手段，与数字媒体并存。",
+"判错无依据；概论判断多为肯定句，只需警惕绝对化陷阱，本句没有。"],
+97:["正确判对：「之一」留有余地，数字印刷以无版、可变、按需成为发展方向之一，与传统互补并存。",
+"判错多半把「之一」读成了「唯一」；原句有余地，为真。"],
+99:["N 是力的单位；表面张力是单位长度上的力，少了每米。",
+"正确：γ 为单位长度上的收缩力，单位 N/m，F=2γ·l。",
+"N/m² 是压强/应力的单位，不是表面张力。",
+"J/m² 是比表面能（表面过剩自由能）的单位写法，与 γ 数值相等量纲等价，但问表面张力单位选 N/m；这正是第 1 题的易混点。"],
+100:["判对把 Wa 与润湿性关系说反：Wa 大说明粘附放热多、越愿意贴合。",
+"正确判错：Wa=γL(1+cosθ)，Wa 越大 θ 越小、润湿性越好，墨辊附着要求 Wa>Wc。"],
+101:["正确判对：滞后源于表面不均匀（含污染）与不平，污染越重滞后越严重，润湿性下降。",
+"判错忽略了污染即表面不均匀；前进角与后退角之差就是滞后量。"],
+102:["正确判对：纸粉涂料等极性物质在橡皮布堆积成掩盖层，亲水上升、亲油下降，印迹发虚套印不准，需清洗。",
+"判错与录音考点 1 相连：橡皮布本应最小吸附水分，纸粉堆积恰恰破坏这一点。"],
+103:["正确判对：软硬交替排列配合串墨辊轴向串动，使油墨分配均匀。",
+"判错与第 60 题同源：墨辊不是越硬越好，软硬搭配加串动才是匀墨结构。"]
+};
+Q.forEach(function(q,i){q.on=ON[i+1]||null});
+
 var flipped=false, showingComplete=false, animating=false;
 var frontEl=null, backEl=null, innerEl=null, wrapEl=null;
 var frontContent={mode:"empty",idx:-1}, backContent={mode:"empty",idx:-1};
 var heightIdx=-1, heightDone=false, heightTimer=null;
-var FILTERS=["全部",A1,A2,A3,A3b,A4,A5,AT,"错题重练","争议题"];
+var FILTERS=["全部",A1,A2,A3,A3b,A4,A5,AT,"争议题"];
 function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
 /* 解析考点只留一句话，关联最多 3 个，不堆标签 */
 function firstSentence(t){var s=String(t),i=s.indexOf("。");return i>=0?s.slice(0,i+1):s}
 function isDis(q){return !!q.d}
 function isDoneIdx(i){var st=state[i];return !!st&&(Q[i].t!=="简答"||!!st.graded)}
 function isWrongIdx(i){var st=state[i];return !!st&&!st.ok&&(Q[i].t!=="简答"||!!st.graded)}
-function answeredIdx(i){var st=state[i];return !!st&&(Q[i].t!=="简答"||!!st.revealed)}
+function bookCount(){return Object.keys(wrongBook).length}
+function fmtTime(ts){
+  if(!ts)return "—";
+  var d=new Date(ts),pad=function(n){return (n<10?"0":"")+n};
+  return (d.getMonth()+1)+"月"+d.getDate()+"日 "+pad(d.getHours())+":"+pad(d.getMinutes());
+}
+/* 答错自动收录：新题进本，已在的错次+1、连对清零，并记下当时选的错误项 */
+function recordWrong(i,pick){
+  var e=wrongBook[i],now=Date.now();
+  if(e){e.count++;e.lastWrongAt=now;e.lastPick=(pick==null?null:pick);e.streak=0}
+  else wrongBook[i]={count:1,lastWrongAt:now,lastPick:(pick==null?null:pick),streak:0,addedAt:now};
+}
+/* 强化训练答对：连对+1，满 2 次自动移出错题本（返回 true 表示已掌握移出） */
+function recordTrainCorrect(i){
+  var e=wrongBook[i];
+  if(!e)return true;
+  e.streak=(e.streak||0)+1;
+  if(e.streak>=2){delete wrongBook[i];return true}
+  return false;
+}
+/* 当前模式下本题的作答记录：强化训练用本轮 attempt，刷题用累计 state */
+function curStateOf(i){return trainMode?trainAttempt[i]:state[i]}
+function answeredIdx(i){var st=curStateOf(i);return !!st&&(Q[i].t!=="简答"||!!st.revealed)}
+function isDoneInView(i){var st=curStateOf(i);return !!st&&(Q[i].t!=="简答"||!!st.graded)}
 function matches(i,f){
   if(f==="全部")return true;
-  if(f==="错题重练")return isWrongIdx(i);
   if(f==="争议题")return isDis(Q[i]);
   return Q[i].g===f;
 }
-function rebuildList(){viewList=order.filter(function(i){return matches(i,filter)})}
+function rebuildList(){
+  viewList=trainMode?trainQueue.slice():order.filter(function(i){return matches(i,filter)});
+}
 function list(){return viewList}
 function curIdx(){return viewList.length?viewList[Math.min(pos,viewList.length-1)]:-1}
 function ansText(q){
@@ -420,8 +896,10 @@ function ansText(q){
 function save(){
   try{
     localStorage.setItem(LS_KEY,JSON.stringify({
-      v:1,state:state,filter:filter,order:order,pos:pos,curIdx:curIdx(),
-      flipped:flipped,showingComplete:showingComplete,savedAt:Date.now()
+      v:2,state:state,filter:filter,order:order,pos:trainMode?(savedQuiz?savedQuiz.pos:0):pos,
+      curIdx:trainMode?(savedQuiz?savedQuiz.curIdx:curIdx()):curIdx(),
+      flipped:trainMode?false:flipped,showingComplete:trainMode?false:showingComplete,
+      wrongBook:wrongBook,trainSort:trainSort,savedAt:Date.now()
     }));
   }catch(e){}
 }
@@ -444,6 +922,26 @@ function loadSaved(){
     if(typeof d.pos==="number"&&d.pos>=0)pos=Math.floor(d.pos);
     Object.keys(state).forEach(function(k){var i=+k,st=state[i];if(Q[i].t!=="简答"&&typeof st.pick==="number")st.ok=(st.pick===Q[i].a)});
     flipped=!!d.flipped;showingComplete=!!d.showingComplete;
+    if(d.trainSort==="random"||d.trainSort==="count")trainSort=d.trainSort;
+    if(d.wrongBook&&typeof d.wrongBook==="object"){
+      Object.keys(d.wrongBook).forEach(function(k){
+        var i=+k,e=d.wrongBook[k];
+        if(i>=0&&i<Q.length&&e&&typeof e==="object"&&e.count>=1){
+          wrongBook[i]={count:Math.floor(e.count),
+            lastWrongAt:typeof e.lastWrongAt==="number"?e.lastWrongAt:0,
+            lastPick:typeof e.lastPick==="number"?e.lastPick:null,
+            streak:e.streak===1?1:0,
+            addedAt:typeof e.addedAt==="number"?e.addedAt:(e.lastWrongAt||0)};
+        }
+      });
+    }else{
+      /* 旧版没有错题本：把已答错的题一次性收录进来 */
+      Object.keys(state).forEach(function(k){
+        var i=+k;
+        if(isWrongIdx(i))wrongBook[i]={count:1,lastWrongAt:d.savedAt||Date.now(),
+          lastPick:typeof state[i].pick==="number"?state[i].pick:null,streak:0,addedAt:d.savedAt||Date.now()};
+      });
+    }
     return d;
   }catch(e){return null}
 }
@@ -460,25 +958,34 @@ function renderFilters(){
     b.onclick=function(){setFilter(b.getAttribute("data-f"))};
   });
   var ft=document.getElementById("filterToggle");
-  if(ft)ft.textContent="筛选 · "+filter+" ▾";
+  if(ft)ft.textContent=trainMode?("顺序 · "+(trainSort==="count"?"错次优先":"随机")+" ▾"):("筛选 · "+filter+" ▾");
 }
 function stats(){
   var done=0,ok=0;
   Q.forEach(function(q,i){if(isDoneIdx(i)){done++;if(state[i].ok)ok++}});
   document.getElementById("stDone").textContent=done+" / "+Q.length;
   document.getElementById("stRate").textContent=done?Math.round(ok/done*100)+"%":"—";
-  document.getElementById("stWrong").textContent=done-ok;
-  return {done:done,ok:ok,wrong:done-ok};
+  var bc=bookCount();
+  document.getElementById("stWrong").textContent=bc;
+  var wb=document.getElementById("wrongBtn");
+  if(wb){wb.textContent="错题本 · "+bc;wb.classList.toggle("has",bc>0)}
+  var mt=document.getElementById("modeTrain");
+  if(mt)mt.textContent="强化训练 · "+bc;
+  return {done:done,ok:ok,wrong:bc};
 }
 function syncChrome(){
   renderFilters();stats();
   var L=viewList;
-  var doneInList=L.filter(isDoneIdx).length;
+  var doneInList=L.filter(isDoneInView).length;
   document.getElementById("barFill").style.width=(showingComplete?100:(L.length?doneInList/L.length*100:0))+"%";
   if(!L.length){
-    document.getElementById("posText").textContent=filter==="错题重练"?"暂无错题，先去刷题吧，先生。":"该筛选下暂无题目";
+    document.getElementById("posText").textContent=trainMode?"强化训练 · 错题本暂无题目，先去刷题吧，先生。":"该筛选下暂无题目";
   }else if(showingComplete){
-    document.getElementById("posText").textContent=filter+" · 本组完成（共 "+L.length+" 题）";
+    document.getElementById("posText").textContent=(trainMode?"强化训练":filter)+" · 本轮完成（共 "+L.length+" 题）";
+  }else if(trainMode){
+    var we=wrongBook[curIdx()];
+    document.getElementById("posText").textContent="强化训练 · 第 "+(pos+1)+" / "+L.length+" 题（全卷第 "+(curIdx()+1)+" 题）"+
+      (we?" · 已错 "+we.count+" 次"+(we.streak?" · 连对 "+we.streak+"/2":""):" · 已掌握移出");
   }else{
     document.getElementById("posText").textContent=filter+" · 第 "+(pos+1)+" / "+L.length+" 题（全卷第 "+(curIdx()+1)+" 题）";
   }
@@ -489,7 +996,7 @@ function syncChrome(){
   else if(answeredIdx(curIdx())){next.textContent="完成本组 →";next.disabled=false}
   else{next.textContent="已是本组最后一题";next.disabled=true}
   document.getElementById("nums").innerHTML=L.map(function(idx,k){
-    var cls="num"+((k===pos&&!showingComplete)?" cur":"")+(isDoneIdx(idx)?(state[idx].ok?" ok":" bad"):"");
+    var cls="num"+((k===pos&&!showingComplete)?" cur":"")+(isDoneInView(idx)?(curStateOf(idx).ok?" ok":" bad"):"");
     return '<button class="'+cls+'" data-k="'+k+'">'+(idx+1)+"</button>";
   }).join("");
   Array.prototype.forEach.call(document.querySelectorAll(".num"),function(b){
@@ -503,8 +1010,10 @@ function syncChrome(){
   });
 }
 function questionHTML(i){
-  var q=Q[i],st=state[i];
+  var q=Q[i],st=curStateOf(i);
   var h='<p class="metaLine">'+esc(q.g)+' · '+q.t;
+  var we=wrongBook[i];
+  if(we)h+=' · <span class="dis">错题本 · 错 '+we.count+' 次'+(we.streak?' · 连对 '+we.streak+'/2':'')+'</span>';
   if(q.h.indexOf("录音")===0&&q.h.indexOf("未直接")<0)h+=' · <span class="hot">划重点涉及</span>';
   if(q.d)h+=' · <span class="dis">争议题 · 已核实</span>';
   h+='</p><p class="q">'+(i+1)+". "+esc(q.q)+"</p>";
@@ -521,19 +1030,49 @@ function questionHTML(i){
   if(answeredIdx(i))h+='<div class="flipActions"><button class="primary" data-act="toAnalysis">翻卡看深度解析 →</button></div>';
   return h;
 }
+
+/* 选项辨析：默认展开正确项与选错项，其余折叠点开；选错时先并置对比再逐项看 */
+function optNotesHTML(i,st){
+  var q=Q[i];
+  if(!q.on)return "";
+  var a=q.a,pick=(st&&typeof st.pick==="number")?st.pick:null;
+  var wrong=pick!==null&&pick!==a;
+  var h='<div class="optNotes"><p class="optNotesHead"><b>选项辨析</b><span>点选项展开 / 收起</span></p>';
+  if(wrong){
+    h+='<div class="contrast"><div class="contrastGrid">'
+      +'<div class="cBad"><span>您选的 '+"ABCD"[pick]+'</span>「'+esc(q.o[pick])+'」</div>'
+      +'<div class="cOk"><span>本题问的是「'+esc(q.p)+'」· 正确项 '+"ABCD"[a]+'</span>「'+esc(q.o[a])+'」</div>'
+      +'</div><p class="cDiff"><b>区别在</b>　'+esc(q.x)+'</p></div>';
+  }
+  h+='<div class="onList">'+q.o.map(function(o,oi){
+    var isRight=oi===a,isPick=wrong&&oi===pick;
+    var open=isRight||isPick;
+    var badge=isRight?'<span class="onBadge ok">'+(pick===a?"您选的 · 正确答案":"正确答案")+'</span>'
+      :(isPick?'<span class="onBadge bad">您选的</span>':"");
+    return '<div class="onItem'+(isRight?" isRight":isPick?" isPick":"")+(open?" open":"")+'">'
+      +'<button class="onHead" aria-expanded="'+(open?"true":"false")+'"><span class="L">'+"ABCD"[oi]+'</span>'
+      +'<span class="onOpt">'+esc(o)+'</span>'+badge+'<span class="onChev">▾</span></button>'
+      +'<div class="onBody">'+esc(q.on[oi])+'</div></div>';
+  }).join("")+"</div></div>";
+  return h;
+}
 function analysisHTML(i){
-  var q=Q[i],st=state[i];
+  var q=Q[i],st=curStateOf(i);
   var p=viewList.indexOf(i),isLast=p>=0&&p===viewList.length-1;
   var h="";
   if(q.t==="简答"){
-    h+='<div class="verdict '+(st&&st.graded?(st.ok?"ok":"bad"):"")+'">'+(st&&st.graded?(st.ok?"自评：答对了 ✓":"自评：没答全，记进错题 ✗"):"参考答案")+"</div>";
+    h+='<div class="verdict '+(st&&st.graded?(st.ok?"ok":"bad"):"")+'">'+(st&&st.graded?(st.ok?(trainMode?(st.mastered?"自评答对 ✓ 已掌握，移出错题本":"自评答对 ✓ 连对 1/2，再对一次移出"):"自评：答对了 ✓"):(trainMode?"自评没答全 ✗ 保留在错题本":"自评：没答全，已收录错题本 ✗")):"参考答案")+"</div>";
     h+='<div class="ansLine">'+esc(q.a)+"</div>";
     if(!st||!st.graded)h+='<div class="selfGrade show"><button class="primary" data-act="selfOk">我答对了</button><button class="ghost" data-act="selfBad">没答全，记错题</button></div>';
   }else{
-    h+='<div class="verdict '+(st&&st.ok?"ok":"bad")+'">'+(st&&st.ok?"答对了 ✓":"答错了 ✗")+"</div>";
+    h+='<div class="verdict '+(st&&st.ok?"ok":"bad")+'">'+(st&&st.ok?(trainMode?(st.mastered?"答对了 ✓ 已掌握，移出错题本":"答对了 ✓ 连对 1/2，再对一次移出"):"答对了 ✓"):(trainMode?"答错了 ✗ 保留在错题本":"答错了 ✗ 已收录错题本"))+"</div>";
     h+='<div class="ansLine">正确答案 <b>'+esc(ansText(q))+"</b>"+(st&&!st.ok?"　您选了 "+"ABCD"[st.pick]+". "+esc(q.o[st.pick]):"")+"</div>";
   }
+  var we2=wrongBook[i];
+  if(we2)h+='<p class="wbLine">错题本 · 累计错 '+we2.count+' 次 · 最近答错 '+fmtTime(we2.lastWrongAt)+(we2.streak?' · 已连对 '+we2.streak+'/2':'')+"</p>";
+  else if(st&&st.mastered)h+='<p class="wbLine okLine">已连对 2 次，本题已移出错题本。</p>';
   h+='<p class="pointLine"><b>考点 · '+esc(q.p)+'</b>　'+esc(firstSentence(q.e))+"</p>";
+  if(q.t!=="简答")h+=optNotesHTML(i,st);
   h+='<p class="relLine"><b>关联</b>　'+q.r.slice(0,3).map(esc).join(" · ")+"</p>";
   if(q.d)h+='<p class="srcLine">'+q.d+"</p>";
   else h+='<p class="srcLine">来源：课程资料《知识点精要》'+((q.h.indexOf("录音")===0&&q.h.indexOf("未直接")<0)?" · 划重点录音涉及":"")+" · 易错："+esc(q.x)+"</p>";
@@ -544,23 +1083,46 @@ function placeholderHTML(){
   return '<p class="q">答完后翻到这里</p><p class="sub">考点与关联知识点都在背面。</p>';
 }
 function doneHTML(){
-  var L=viewList,done=L.filter(isDoneIdx).length;
-  var ok=L.filter(function(i){return isDoneIdx(i)&&state[i].ok}).length;
+  var L=viewList,done=L.filter(isDoneInView).length;
+  var ok=L.filter(function(i){return isDoneInView(i)&&curStateOf(i).ok}).length;
   var s=stats();
+  if(trainMode){
+    var mastered=L.filter(function(i){return trainAttempt[i]&&trainAttempt[i].mastered}).length;
+    var th='<p class="metaLine">强化训练 · 本轮完成</p>';
+    th+='<p class="q">'+(s.wrong===0?"错题本清空了，先生。":"这一轮强化完了，先生。")+"</p>";
+    th+='<div class="doneStats"><div><b>'+done+" / "+L.length+'</b><span>本轮已作答</span></div>';
+    th+='<div><b>'+(done?Math.round(ok/done*100)+"%":"—")+'</b><span>本轮正确率</span></div>';
+    th+='<div><b>'+mastered+'</b><span>本轮掌握移出</span></div>';
+    th+='<div><b>'+s.wrong+'</b><span>错题本还剩</span></div></div>';
+    th+='<p class="relLine">连对 2 次才移出：本轮答对但只连对 1 次的题，下一轮再对一次即可移出；答错的已增加错次、留在本里。</p>';
+    th+='<div class="flipActions">';
+    if(s.wrong>0)th+='<button class="primary" data-act="trainAgain">继续下一轮（'+s.wrong+"）</button>";
+    th+='<button class="ghost" data-act="openWrong">查看错题本</button>';
+    th+='<button class="ghost" data-act="doneAll">回到刷题演练</button>';
+    th+='<button class="ghost" data-act="doneAnalysis">← 翻回最后一题解析</button></div>';
+    return th;
+  }
   var h='<p class="metaLine">'+esc(filter)+' · 本组完成</p>';
   h+='<p class="q">这一组刷完了，先生。</p>';
   h+='<div class="doneStats"><div><b>'+done+" / "+L.length+'</b><span>本组已作答</span></div>';
   h+='<div><b>'+(done?Math.round(ok/done*100)+"%":"—")+'</b><span>本组正确率</span></div>';
   h+='<div><b>'+s.done+" / "+Q.length+'</b><span>全卷累计进度</span></div>';
-  h+='<div><b>'+s.wrong+'</b><span>错题待重练</span></div></div>';
+  h+='<div><b>'+s.wrong+'</b><span>错题本待强化</span></div></div>';
   h+='<div class="flipActions">';
-  if(s.wrong>0)h+='<button class="primary" data-act="doneWrong">错题重练（'+s.wrong+"）</button>";
+  if(s.wrong>0)h+='<button class="primary" data-act="doneWrong">强化训练（'+s.wrong+"）</button>";
   if(filter!=="全部")h+='<button class="ghost" data-act="doneAll">回到全部题目</button>';
   h+='<button class="ghost" data-act="doneAnalysis">← 翻回最后一题解析</button>';
   h+='<button class="ghost" data-act="doneRestart">重新开始</button></div>';
   return h;
 }
 function bindFace(el,content){
+  /* 选项辨析展开/收起：只改本项高度、卡内滚动，卡片外框不动 */
+  Array.prototype.forEach.call(el.querySelectorAll(".onHead"),function(b){
+    b.onclick=function(){
+      var item=b.parentNode,open=item.classList.toggle("open");
+      b.setAttribute("aria-expanded",open?"true":"false");
+    };
+  });
   Array.prototype.forEach.call(el.querySelectorAll(".opt"),function(b){
     b.onclick=function(){answerChoice(content.idx,+b.getAttribute("data-oi"),el)};
   });
@@ -574,8 +1136,10 @@ function bindFace(el,content){
       else if(act==="backNext"){if(content.idx===curIdx()&&flipped)goNext()}
       else if(act==="selfOk")selfGrade(content.idx,true,el);
       else if(act==="selfBad")selfGrade(content.idx,false,el);
-      else if(act==="doneWrong")setFilter("错题重练");
-      else if(act==="doneAll")setFilter("全部");
+      else if(act==="doneWrong")startTraining();
+      else if(act==="trainAgain")startTraining();
+      else if(act==="openWrong")openWrongBook();
+      else if(act==="doneAll"){if(trainMode)exitTraining();else setFilter("全部")}
       else if(act==="doneRestart")openConfirm();
       else if(act==="doneAnalysis"){showingComplete=false;syncChrome();save();flipTo("back",preloadNextIntoFront)}
     };
@@ -751,9 +1315,14 @@ function toQuestion(){
   flipTo("front",ensureBackForCurrent);
 }
 function answerChoice(i,oi,el){
-  if(animating||showingComplete||flipped||i!==curIdx()||state[i])return;
+  if(animating||showingComplete||flipped||i!==curIdx()||curStateOf(i))return;
   var q=Q[i],a=Array.isArray(q.a)?q.a:[q.a];
-  state[i]={pick:oi,ok:a.indexOf(oi)>=0};
+  var ok=a.indexOf(oi)>=0,mastered=false;
+  if(trainMode){
+    if(ok)mastered=recordTrainCorrect(i);else recordWrong(i,oi);
+    trainAttempt[i]={pick:oi,ok:ok,mastered:mastered};
+  }else if(!ok)recordWrong(i,oi);
+  state[i]={pick:oi,ok:ok};
   /* 原地标对错，不重绘正面；背面解析在朝里时悄悄刻好 */
   Array.prototype.forEach.call(el.querySelectorAll(".opt"),function(b){
     var k=+b.getAttribute("data-oi");
@@ -771,16 +1340,24 @@ function answerChoice(i,oi,el){
 }
 function reveal(i){
   if(animating||showingComplete||flipped||i!==curIdx())return;
-  if(!state[i]||!state[i].revealed)state[i]={revealed:true,graded:false,ok:false};
+  if(trainMode){if(!trainAttempt[i]||!trainAttempt[i].revealed)trainAttempt[i]={revealed:true,graded:false,ok:false}}
+  else if(!state[i]||!state[i].revealed)state[i]={revealed:true,graded:false,ok:false};
   setFace(backEl,{mode:"a",idx:i});
   syncChrome();save();
   flipTo("back",preloadNextIntoFront);
 }
 function selfGrade(i,ok,el){
   if(i!==curIdx())return;
+  var mastered=false;
+  if(trainMode){
+    if(ok)mastered=recordTrainCorrect(i);else recordWrong(i,null);
+    trainAttempt[i]={revealed:true,graded:true,ok:ok,mastered:mastered};
+  }else if(!ok)recordWrong(i,null);
   state[i]={revealed:true,graded:true,ok:ok};
   var v=el.querySelector(".verdict");
-  if(v){v.className="verdict "+(ok?"ok":"bad");v.textContent=ok?"自评：答对了 ✓":"自评：没答全，记进错题 ✗"}
+  if(v){v.className="verdict "+(ok?"ok":"bad");
+    v.textContent=ok?(trainMode?(mastered?"自评答对 ✓ 已掌握，移出错题本":"自评答对 ✓ 连对 1/2，再对一次移出"):"自评：答对了 ✓")
+                    :(trainMode?"自评没答全 ✗ 保留在错题本":"自评：没答全，已收录错题本 ✗")}
   var sg=el.querySelector(".selfGrade");if(sg)sg.remove();
   syncChrome();save();
 }
@@ -799,7 +1376,11 @@ function renderDirect(){
   var card=document.getElementById("card");
   if(!viewList.length){
     flipped=false;showingComplete=false;
-    card.innerHTML='<div class="face" style="position:relative;height:auto"><p class="q">这里还没有题。</p><p class="sub">切回「全部」继续刷；答错的题会自动收进「错题重练」。</p></div>';
+    card.innerHTML=trainMode
+      ?'<div class="face" style="position:relative;height:auto"><p class="q">错题本是空的，先生。</p><p class="sub">答错的题会自动收录进来；收录后回到这里，只刷错题、连对 2 次移出。</p><div class="flipActions"><button class="primary" id="emptyToQuiz">回到刷题演练</button><button class="ghost" id="emptyOpenWrong">查看错题本</button></div></div>'
+      :'<div class="face" style="position:relative;height:auto"><p class="q">这里还没有题。</p><p class="sub">切回「全部」继续刷；答错的题会自动收进错题本。</p></div>';
+    var eq=document.getElementById("emptyToQuiz");if(eq)eq.onclick=function(){exitTraining()};
+    var eo=document.getElementById("emptyOpenWrong");if(eo)eo.onclick=function(){openWrongBook()};
     frontEl=backEl=innerEl=wrapEl=null;
     syncChrome();return;
   }
@@ -829,6 +1410,7 @@ function renderDirect(){
 }
 function setFilter(f){
   if(animating)return;
+  if(trainMode){trainMode=false;trainQueue=[];trainAttempt={};savedQuiz=null;syncModeButtons()}
   var tp=document.getElementById("topPanel");if(tp)tp.classList.remove("open");
   var ft=document.getElementById("filterToggle");if(ft)ft.setAttribute("aria-expanded","false");
   if(f===filter)return;
