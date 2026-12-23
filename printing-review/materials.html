@@ -57,8 +57,9 @@ h1{font-family:"Noto Serif SC",serif;font-size:30px;line-height:1.3;margin:0 0 1
 .ansLine{line-height:1.8;margin-bottom:20px;font-size:16px}.ansLine b{background:var(--okbg);color:var(--ok);padding:2px 9px;border-radius:8px}
 .pointLine{line-height:1.85;font-size:16px;margin:0 0 14px}
 .pointLine b{color:var(--cyan)}
-.relLine{color:var(--mut);font-size:14px;line-height:1.85;margin:0}
-.relLine b{color:var(--ink)}
+.relLine{display:flex;flex-wrap:wrap;gap:7px;align-items:center;color:var(--mut);font-size:14px;line-height:1.6;margin:2px 0 0}
+.relLine b{color:var(--ink);margin-right:2px}
+.relChip{background:var(--chip);border:1px solid var(--line);color:var(--ink);border-radius:9px;padding:3px 10px;font-size:13.5px;line-height:1.65}
 
 .optBreak{margin:20px 0 6px}
 .obHead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:4px}
@@ -118,14 +119,14 @@ h1{font-family:"Noto Serif SC",serif;font-size:30px;line-height:1.3;margin:0 0 1
 </style></head><body>
 <main class="wrap">
 <div class="cmyk"><i></i><i></i><i></i><i></i></div>
-<h1>印刷材料与适性 · 深度复习演练</h1>
+<h1>印刷材料与适性 ｜ 深度复习演练</h1>
 <p class="sub">客观题 <b>74 题</b>翻卡演练；主观题 <b>20 题</b>题答同屏直接背，★为老师明说重要。</p>
 <div class="modeTabs"><button id="tabObj" class="on">客观题演练</button><button id="tabSubj">主观题背诵</button></div>
 <div class="topPanel" id="objTop">
 <div class="statLine"><span id="stLine">已答 <b>0 / 74</b></span><button id="filterToggle" aria-expanded="false" aria-controls="filters">筛选 ▾</button></div>
 <div class="filters" id="filters" hidden></div>
 <div class="bar"><i id="barFill"></i></div>
-<div class="metaRow"><span id="posText"></span><span class="keyHint">★ 平衡含水量 · 触变性重点</span></div></div>
+<div class="metaRow"><span id="posText"></span><span class="keyHint">★ 平衡含水量、触变性重点</span></div></div>
 <section id="card"></section>
 <div class="nav" id="objNav">
 <button class="ghost" id="prevBtn">← 上一题</button>
@@ -157,7 +158,7 @@ function s(g,c,q,o,a,p,r,h,x,e,d){Q.push({g:g,c:c,t:"单选",q:q,o:o,a:a,p:p,r:r
 function m(g,c,q,o,a,p,r,h,x,e){Q.push({g:g,c:c,t:"多选",q:q,o:o,a:a,p:p,r:r,h:h,x:x,e:e,d:""})}
 function j(g,c,q,a,p,r,h,x,e){Q.push({g:g,c:c,t:"判断",q:q,o:["对","错"],a:a,p:p,r:r,h:h,x:x,e:e,d:""})}
 function f(g,c,q,ans,kw,p,r,h,x,e){Q.push({g:g,c:c,t:"填空",q:q,o:null,a:ans,kw:kw,p:p,r:r,h:h,x:x,e:e,d:""})}
-var G1="作业1 · 纸的组成",G2="作业2 · 结构与施胶",G3="作业3 · 纸张性质(多选)",G4="作业4 · 纸张性质(填空)",G5="作业5 · 油墨基础",G6="作业6 · 承印材料",G7="作业7 · 判断",G8="作业8 · 油墨进阶(填空)";
+var G1="作业1 ｜ 纸的组成",G2="作业2 ｜ 结构与施胶",G3="作业3 ｜ 纸张性质(多选)",G4="作业4 ｜ 纸张性质(填空)",G5="作业5 ｜ 油墨基础",G6="作业6 ｜ 承印材料",G7="作业7 ｜ 判断",G8="作业8 ｜ 油墨进阶(填空)";
 var C1="第1章 纸的组成及制造",C2="第2章 纸张的结构",C3="第3–6章 纸张性能",C7="第7章 其他承印材料",C8="第8–10章 油墨组成",C12="第12–13章 干燥与光学";
 s(G1,C1,"下列哪种纤维原料几乎不含木素？（原题在作业1、2中出现3次，合并取一）",["针叶木","阔叶木","草类","棉纤维"],3,"纤维原料的化学组成",["纤维素/半纤维素/木素","造纸原则：保留纤维素、适量半纤维素、去除木素","籽毛纤维（棉花）"],RN,"棉纤维接近纯纤维素，所以几乎不含木素；木材类都含较多木素。","棉是籽毛纤维，纤维素含量极高、几乎不含木素；针叶木木素含量尤其高。");
 s(G1,C1,"机械法制浆与化学法制浆相比，最显著的特点是？",["木素去除率高","得浆率高","白度高","污染小"],1,"两种制浆方法的对比",["机械法：木素大部未除、得率高、纸易发黄","化学法：溶出木素、得率低","新闻纸多用机械木浆"],RN,"别选「木素去除率高」——那是化学法；机械法靠保留木素换得率。","机械法靠机械力分离纤维，木素大部保留，得浆率最高，代价是纸易发黄变脆。");
@@ -251,8 +252,8 @@ if(conf<0){for(var k2=0;k2<notes.length;k2++){if(k2!==ans[0]&&notes[k2].indexOf(
 if(conf<0)conf=ans.length>1?ans[1]:q.o.map(function(_,x){return x}).filter(function(x){return ans.indexOf(x)<0})[0];
 key=[ans[0],conf]}
 function row(oi){var inAns=ans.indexOf(oi)>=0,inPick=picks.indexOf(oi)>=0,cls="",tag="",tc="mut";
-if(inAns&&inPick){cls="right";tag="✓ 正确 · 您选的";tc="ok"}
-else if(inAns){cls=q.t==="多选"?"missed":"right";tag=q.t==="多选"?"✓ 应选 · 您漏选":"✓ 正确答案";tc=q.t==="多选"?"warn":"ok"}
+if(inAns&&inPick){cls="right";tag="✓ 正确 ｜ 您选的";tc="ok"}
+else if(inAns){cls=q.t==="多选"?"missed":"right";tag=q.t==="多选"?"✓ 应选 ｜ 您漏选":"✓ 正确答案";tc=q.t==="多选"?"warn":"ok"}
 else if(inPick){cls="pickWrong";tag="✗ 您选的";tc="bad"}
 else tag="✗ 不选";
 return '<div class="obRow '+cls+'"><span class="obL">'+"ABCD"[oi]+'</span><div class="obBody"><div class="obOpt">'+esc(q.o[oi])+'<span class="obTag '+tc+'">'+tag+'</span></div><div class="obNote">'+esc(notes[oi])+"</div></div></div>"}
@@ -264,6 +265,7 @@ return out+"</div>"}
 var LS="yinshua-cailiao-74-v1";
 var state={},sel={},filter="全部",order=Q.map(function(_,i){return i}),pos=0,flipped=false,pendingFlip=false,resetArm=false,animating=false;
 try{var saved=JSON.parse(localStorage.getItem(LS)||"null");if(saved){state=saved.state||{};filter=saved.filter||"全部";if(Array.isArray(saved.order)&&saved.order.length===Q.length)order=saved.order;pos=saved.pos||0;}}catch(e){}
+if(filter)filter=filter.replace(/ · /g," ｜ ");
 Object.keys(state).forEach(function(k){var q=Q[+k];if(q&&q.d&&typeof state[k].pick==="number")state[k].ok=(state[k].pick===q.a)});
 function save(){try{localStorage.setItem(LS,JSON.stringify({state:state,filter:filter,order:order,pos:pos}))}catch(e){}}
 var FILTERS=["全部",G1,G2,G3,G4,G5,G6,G7,G8,"错题重练","争议题"];
@@ -274,9 +276,9 @@ function ansArr(q){return Array.isArray(q.a)?q.a:[q.a]}
 function ansText(q){if(q.t==="填空")return q.a;return ansArr(q).map(function(i){return "ABCD"[i]+". "+q.o[i]}).join("　")}
 function pickText(q,st){if(q.t==="填空")return "您填了「"+st.pick+"」";var p=Array.isArray(st.pick)?st.pick:[st.pick];return "您选了 "+p.map(function(i){return "ABCD"[i]}).join("")}
 function syncFilterToggle(){var f=document.getElementById("filters"),t=document.getElementById("filterToggle");if(!f||!t)return;t.textContent="筛选"+(f.hidden?" ▾":" ▴");t.setAttribute("aria-expanded",f.hidden?"false":"true")}
-function renderFilters(){document.getElementById("filters").innerHTML=FILTERS.map(function(f){var keep=filter;filter=f;var n=Q.filter(function(q,i){return inFilter(i)}).length;filter=keep;return '<button class="chip'+(f==="争议题"?" warnchip":"")+(filter===f?" on":"")+'" data-f="'+f+'">'+f+" · "+n+"</button>"}).join("");Array.prototype.forEach.call(document.querySelectorAll(".chip"),function(b){b.onclick=function(){if(animating)return;filter=b.getAttribute("data-f");pos=0;flipped=false;document.getElementById("filters").hidden=true;save();render()}});syncFilterToggle()}
-function stats(){var done=Object.keys(state).length,ok=0;Object.keys(state).forEach(function(k){if(state[k].ok)ok++});document.getElementById("stLine").innerHTML="已答 <b>"+done+" / "+Q.length+"</b> · 对 <b>"+ok+"</b> · 错 <b>"+(done-ok)+"</b> · 正确率 <b>"+(done?Math.round(ok/done*100)+"%":"—")+"</b>"}
-function frontHTML(i){var q=Q[i],st=state[i];var h='<p class="qMeta">'+q.g+" · "+q.t;if(q.h.indexOf("★")===0)h+=' · <span class="hot">★ 重点</span>';else if(q.h.indexOf("录音")===0&&q.h.indexOf("录音未")!==0)h+=' · <span class="hot">划重点涉及</span>';if(q.d)h+=' · <span class="dis">争议题 · 已定版</span>';h+='</p><p class="q">'+(i+1)+". "+esc(q.q)+"</p>";
+function renderFilters(){document.getElementById("filters").innerHTML=FILTERS.map(function(f){var keep=filter;filter=f;var n=Q.filter(function(q,i){return inFilter(i)}).length;filter=keep;return '<button class="chip'+(f==="争议题"?" warnchip":"")+(filter===f?" on":"")+'" data-f="'+f+'">'+f+"（"+n+"）"+"</button>"}).join("");Array.prototype.forEach.call(document.querySelectorAll(".chip"),function(b){b.onclick=function(){if(animating)return;filter=b.getAttribute("data-f");pos=0;flipped=false;document.getElementById("filters").hidden=true;save();render()}});syncFilterToggle()}
+function stats(){var done=Object.keys(state).length,ok=0;Object.keys(state).forEach(function(k){if(state[k].ok)ok++});document.getElementById("stLine").innerHTML="已答 <b>"+done+" / "+Q.length+"</b> ｜ 对 <b>"+ok+"</b> ｜ 错 <b>"+(done-ok)+"</b> ｜ 正确率 <b>"+(done?Math.round(ok/done*100)+"%":"—")+"</b>"}
+function frontHTML(i){var q=Q[i],st=state[i];var h='<p class="qMeta">'+q.g+" ｜ "+q.t;if(q.h.indexOf("★")===0)h+=' ｜ <span class="hot">★ 重点</span>';else if(q.h.indexOf("录音")===0&&q.h.indexOf("录音未")!==0)h+=' ｜ <span class="hot">划重点涉及</span>';if(q.d)h+=' ｜ <span class="dis">争议题 ｜ 已定版</span>';h+='</p><p class="q">'+(i+1)+". "+esc(q.q)+"</p>";
 if(q.t==="填空"){h+='<div class="fillRow"><input id="fillInput" class="fillInput" type="text" autocomplete="off" placeholder="输入答案，关键词对即可" value="'+(st?esc(st.pick):"")+'"'+(st?" disabled":"")+'><button class="primary" id="fillBtn"'+(st?" disabled":"")+'>确认</button></div>'}
 else{h+='<div class="opts">'+q.o.map(function(o,oi){var cls="opt";if(st){if(ansArr(q).indexOf(oi)>=0)cls+=" right";else if((Array.isArray(st.pick)?st.pick:[st.pick]).indexOf(oi)>=0)cls+=" wrong"}else if(q.t==="多选"&&(sel[i]||[]).indexOf(oi)>=0)cls+=" sel";return '<button class="'+cls+'" data-oi="'+oi+'"'+(st?" disabled":"")+'><span class="L">'+"ABCD"[oi]+'</span><span>'+esc(o)+"</span></button>"}).join("")+"</div>";if(q.t==="多选"&&!st)h+='<div class="flipActions frontFlip"><button class="primary" id="multiBtn">选齐了，确认判分</button></div><p class="sub" style="margin:8px 0 0;font-size:13px">多选漏选、多选都算错。</p>'}
 if(st)h+='<div class="flipActions frontFlip"><button class="primary" id="flipBtn">翻卡看深度解析 →</button></div>';return h}
@@ -287,7 +289,7 @@ h+='<div class="verdict '+(st.ok?"ok":"bad")+'">'+(st.ok?"答对了 ✓":"答错
 h+='<div class="ansLine">正确答案 <b>'+esc(ansText(q))+"</b>"+(st.ok?"":"　"+esc(pickText(q,st)))+"</div>";
 h+=optBreakHTML(i);
 h+='<p class="pointLine"><b>考点</b>　'+esc(q.p)+" —— "+esc(q.e)+"</p>";
-h+='<p class="relLine"><b>关联</b>　'+q.r.slice(0,3).map(function(r){return esc(r)}).join(" · ")+"</p>";
+h+='<p class="relLine"><b>关联</b>'+q.r.slice(0,3).map(function(r){return '<span class="relChip">'+esc(r)+"</span>"}).join("")+"</p>";
 h+='<p class="srcLine">答案来源：'+esc(srcOf(q))+"</p>";
 h+='<div class="flipActions"><button class="ghost" id="flipBackBtn">← 翻回本题</button><button class="primary" id="backNextBtn">下一题 →</button></div>';return h}
 var flipTimer=null;
@@ -311,7 +313,7 @@ document.getElementById("barFill").style.width=(L.length?((pos+1)/L.length*100):
 if(!L.length){document.getElementById("posText").textContent=filter==="错题重练"?"暂无错题，先去刷题吧，先生。":"该筛选下暂无题目";card.innerHTML='<div class="face" style="position:relative"><p class="q">这里还没有题。</p><p class="sub">切回「全部」继续刷；答错的题会自动收进「错题重练」。</p></div>';document.getElementById("nums").innerHTML="";return}
 if(pos>=L.length)pos=L.length-1;if(pos<0)pos=0;
 var i=L[pos],q=Q[i],st=state[i];
-document.getElementById("posText").textContent=filter+" · 第 "+(pos+1)+" / "+L.length+" 题（全卷第 "+(i+1)+" 题）";
+document.getElementById("posText").textContent=filter+" ｜ 第 "+(pos+1)+" / "+L.length+" 题（全卷第 "+(i+1)+" 题）";
 card.innerHTML='<div class="flipWrap"><div class="flipInner '+(flipped?"restBack":"restFront")+'" id="flipInner"><section class="face front" id="faceFront">'+frontHTML(i)+'</section><section class="face back" id="faceBack">'+backHTML(i)+"</section></div></div>";
 Array.prototype.forEach.call(card.querySelectorAll(".opt"),function(b){b.onclick=function(){var oi=+b.getAttribute("data-oi");
 if(q.t==="多选"){sel[i]=sel[i]||[];var k=sel[i].indexOf(oi);if(k>=0)sel[i].splice(k,1);else sel[i].push(oi);render();return}
@@ -362,7 +364,7 @@ var SUBJ=[
 ]
 function renderSubj(){var w=document.getElementById("subjWrap");
 var h='<p class="subjHead">共 <b>20 题</b>，题目与答案同屏，答案贴资料原文、每题标出处；《知识点精要》源自学习通第 1–13 章章节 PPT；标 ⚠ 的是复习单、精要（课件）均未载/待核，先回课本页码核对再背。<b>★</b> 为老师明说重要（平衡含水量、触变性），先背这两块；老师提醒：答题踩点、看清问纸张还是油墨，不要整段抄书。</p>';
-SUBJ.forEach(function(s,i){h+='<article class="subjCard'+(s.star?" star":"")+'"><p class="subjMeta">主观题 '+(i+1)+" / 20"+(s.star?' · <span class="starTag">★ 老师明说重要</span>':"")+" · "+s.src+'</p><p class="subjQ">'+s.q+'</p><ul class="subjA">'+s.a.map(function(x){return "<li>"+x+"</li>"}).join("")+"</ul></article>"});
+SUBJ.forEach(function(s,i){h+='<article class="subjCard'+(s.star?" star":"")+'"><p class="subjMeta">主观题 '+(i+1)+" / 20"+(s.star?' ｜ <span class="starTag">★ 老师明说重要</span>':"")+" ｜ "+s.src+'</p><p class="subjQ">'+s.q+'</p><ul class="subjA">'+s.a.map(function(x){return "<li>"+x+"</li>"}).join("")+"</ul></article>"});
 w.innerHTML=h;}
 var mode="obj";try{mode=localStorage.getItem("yinshua-cailiao-mode")||"obj"}catch(e){}
 function setMode(m){mode=m;try{localStorage.setItem("yinshua-cailiao-mode",m)}catch(e){}
