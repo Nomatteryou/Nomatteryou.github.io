@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light dark"><link rel="icon" href="data:,"><title>印刷材料与适性复习演练</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{overflow-anchor:none}
+:root{--bg:#f4f5f7;--card:#fff;--ink:#17202b;--mut:#64707d;--line:#dfe3e8;--cyan:#0098c8;--mag:#d6336c;--yel:#e6a817;--key:#17202b;--ok:#12805c;--okbg:#e6f4ee;--bad:#c92a2a;--badbg:#fdecec;--warn:#9a6200;--warnbg:#fff4d6;--chip:#eef2f6;--shadow:0 10px 34px rgba(20,32,45,.08)}
+@media(prefers-color-scheme:dark){:root{--bg:#101419;--card:#1a2028;--ink:#edf1f5;--mut:#a7b2be;--line:#303a45;--chip:#252e38;--okbg:#12362a;--badbg:#3d1d22;--warnbg:#3a2f12;--warn:#ffd27a;--shadow:0 10px 34px rgba(0,0,0,.35)}}
+body{margin:0;font-size:15px;background:var(--bg);color:var(--ink);font-family:"Noto Sans SC",system-ui,sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button{font:inherit;cursor:pointer;min-height:40px}
+.wrap{max-width:880px;margin:0 auto;padding:16px 14px 44px}
+.cmyk{display:flex;height:7px;border-radius:99px;overflow:hidden;margin-bottom:14px}.cmyk i{flex:1}.cmyk i:nth-child(1){background:#00a3d9}.cmyk i:nth-child(2){background:#e6007e}.cmyk i:nth-child(3){background:#ffcf00}.cmyk i:nth-child(4){background:#17202b}
+h1{font-family:"Noto Serif SC",serif;font-size:clamp(20px,3.4vw,26px);line-height:1.2;margin:0 0 4px;letter-spacing:.01em}
+.sub{color:var(--mut);font-size:13px;line-height:1.55;margin:0 0 10px}.sub b{color:var(--ink)}
+.statLine{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:var(--mut);flex-wrap:nowrap;white-space:nowrap}
+.statLine b{color:var(--ink);font-weight:800}
+#filterToggle{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:99px;padding:4px 12px;font-size:12.5px;font-weight:700;min-height:30px;white-space:nowrap}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
+.filters[hidden]{display:none}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 11px;font-size:13px;font-weight:600;min-height:34px}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.warnchip.on{background:var(--mag);color:#fff;border-color:var(--mag)}
+.bar{height:6px;margin-top:9px;background:var(--chip);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--mag));width:0;transition:width .35s}
+.metaRow{display:flex;justify-content:space-between;gap:10px;color:var(--mut);font-size:12.5px;margin:7px 2px 4px;flex-wrap:wrap}
+.topPanel{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:10px 14px 7px;margin-bottom:12px}
+.flipWrap{perspective:1600px}
+.flipInner{position:relative;height:clamp(440px,calc(100dvh - 170px),560px);transition:transform .7s cubic-bezier(.2,.7,.25,1);transform-style:preserve-3d}
+.flipInner.flipped{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 14px 40px rgba(20,32,45,.10),0 0 0 1px rgba(0,152,200,.04),0 0 34px rgba(0,152,200,.07);padding:clamp(14px,3vw,22px);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face::-webkit-scrollbar{width:6px}.face::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px}
+.face.back{transform:rotateY(180deg)}
+.flipActions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.flipActions button{flex:1}
+@media(prefers-reduced-motion:reduce){.flipInner{transition:none}}
+.qMeta{color:var(--mut);font-size:12.5px;font-weight:600;margin:0 0 10px}
+.qMeta .hot{color:var(--warn);font-weight:800}.qMeta .dis{color:var(--bad);font-weight:800}
+.q{font-size:clamp(16px,2.8vw,19px);font-weight:800;line-height:1.5;margin:0 0 14px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:13px;padding:11px 13px;line-height:1.5;font-size:15px;transition:.15s}
+.opt:hover{border-color:var(--cyan);transform:translateY(-1px)}
+.opt .L{flex:0 0 26px;height:26px;font-size:13px;border-radius:50%;background:var(--chip);display:grid;place-items:center;font-weight:900}
+.opt.right{border-color:var(--ok);background:var(--okbg)}.opt.right .L{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}.opt.wrong .L{background:var(--bad);color:#fff}
+.opt:disabled{cursor:default;transform:none;opacity:1}
+.think{background:var(--chip);border-radius:15px;padding:16px;line-height:1.7;color:var(--mut)}
+.primary{background:var(--ink);color:var(--bg);border:0;border-radius:12px;padding:10px 16px;font-weight:800}
+.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:9px 15px;font-weight:700}
+.analysis{display:block}
+
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.verdict{font-size:16px;font-weight:900;margin-bottom:4px}.verdict.ok{color:var(--ok)}.verdict.bad{color:var(--bad)}
+.ansLine{line-height:1.6;margin-bottom:12px;font-size:14.5px}.ansLine b{background:var(--okbg);color:var(--ok);padding:2px 9px;border-radius:8px}
+.pointLine{line-height:1.65;font-size:14.5px;margin:0 0 8px}
+.pointLine b{color:var(--cyan)}
+.relLine{color:var(--mut);font-size:13px;line-height:1.65;margin:0}
+.relLine b{color:var(--ink)}
+.srcLine{color:var(--mut);font-size:12.5px;line-height:1.6;margin-top:12px}
+.selfGrade{display:none;gap:10px;margin-top:14px;flex-wrap:wrap}.selfGrade.show{display:flex}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:14px;flex-wrap:wrap}
+.nav .right{display:flex;gap:10px;flex-wrap:wrap}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-top:16px;display:none}
+.sheet.show{display:block}.sheet h2{font-size:17px;margin:0 0 12px}
+.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:7px}
+.num{border:1px solid var(--line);background:transparent;color:var(--mut);border-radius:11px;font-weight:700;padding:8px 0}
+.num.cur{outline:2.5px solid var(--cyan);color:var(--ink)}
+.num.ok{background:var(--okbg);color:var(--ok);border-color:transparent}
+.num.bad{background:var(--badbg);color:var(--bad);border-color:transparent}
+.foot{color:var(--mut);font-size:12.5px;line-height:1.7;margin-top:20px}.foot a{color:var(--cyan)}
+@media(max-width:640px){.keyHint{display:none}.nav button{flex:1}.nav .right{flex:2}.nav .right button{flex:1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.opt.sel{border-color:var(--cyan);background:var(--chip)}.opt.sel .L{background:var(--cyan);color:#fff}
+.fillRow{display:flex;gap:10px;flex-wrap:wrap}.fillInput{flex:1;min-width:200px;border:1.5px solid var(--line);border-radius:13px;padding:10px 14px;font:inherit;font-size:15px;background:transparent;color:var(--ink);min-height:44px}
+.fillInput:focus{outline:2px solid var(--cyan);border-color:transparent}
+#resetBtn{color:var(--bad)}
+.nav button{white-space:nowrap;padding-left:12px;padding-right:12px}
+
+[hidden]{display:none!important}
+.modeTabs{display:flex;gap:8px;margin:2px 0 12px}
+.modeTabs button{flex:1;border:1.5px solid var(--line);background:var(--card);color:var(--mut);border-radius:13px;padding:10px 8px;font-weight:800;font-size:15px}
+.modeTabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.subjHead{color:var(--mut);font-size:13px;line-height:1.65;margin:0 2px 12px}
+.subjHead b{color:var(--warn)}
+.subjCard{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:16px 18px;margin-bottom:12px}
+.subjCard.star{border-color:var(--yel)}
+.subjMeta{color:var(--mut);font-size:12.5px;font-weight:700;margin:0 0 6px}
+.subjMeta .starTag{color:var(--warn);font-weight:900}
+.subjQ{font-size:16.5px;font-weight:800;line-height:1.55;margin:0 0 10px}
+.subjA{margin:0;padding-left:20px;line-height:1.75;font-size:14.5px}
+.subjA li{margin:2px 0}
+.subjA b{color:var(--cyan)}
+.subjA .warn{color:var(--warn);font-weight:700}
+.subjTip{color:var(--mut);font-size:12.5px;line-height:1.6;margin:10px 0 0}
+</style></head><body>
+<main class="wrap">
+<div class="cmyk"><i></i><i></i><i></i><i></i></div>
+<h1>印刷材料与适性 · 深度复习演练</h1>
+<p class="sub">客观题 <b>74 题</b>翻卡演练；主观题 <b>20 题</b>题答同屏直接背，★为老师明说重要。</p>
+<div class="modeTabs"><button id="tabObj" class="on">客观题演练</button><button id="tabSubj">主观题背诵</button></div>
+<div class="topPanel" id="objTop">
+<div class="statLine"><span id="stLine">已答 <b>0 / 74</b></span><button id="filterToggle" aria-expanded="false" aria-controls="filters">筛选 ▾</button></div>
+<div class="filters" id="filters" hidden></div>
+<div class="bar"><i id="barFill"></i></div>
+<div class="metaRow"><span id="posText"></span><span class="keyHint">★ 平衡含水量 · 触变性重点</span></div></div>
+<section id="card"></section>
+<div class="nav" id="objNav">
+<button class="ghost" id="prevBtn">← 上一题</button>
+<div class="right">
+<button class="ghost" id="sheetBtn">答题卡</button>
+<button class="ghost" id="shuffleBtn">随机顺序</button>
+<button class="ghost" id="resetBtn">重新开始</button>
+<button class="primary" id="nextBtn">下一题 →</button>
+</div></div>
+<section class="sheet" id="sheet"><h2>答题卡 <span style="color:var(--mut);font-weight:500;font-size:13px">绿=对 红=错 点题号跳转</span></h2><div class="nums" id="nums"></div></section>
+<section id="subjWrap" hidden></section>
+<p class="foot">题源：学习通《印刷材料与适性》作业 1–8（重复合并）。解析依据课程《知识点精要》与 2026-12-21 划重点录音；争议题定版依据：<a href="https://doc.mbalib.com/view/bdbb6b8ba6fa68c3c940e3eabe7379cd.html" target="_blank" rel="noopener">《印刷材料及适性》纤维原料分类</a>、<a href="https://max.book118.com/html/2017/1104/138814748.shtm" target="_blank" rel="noopener">造纸化学品施胶分类</a>、<a href="https://ebooks.inflibnet.ac.in/ftp08/chapter/structure-and-properties-of-plastic-polymers/" target="_blank" rel="noopener">食品包装塑料 PE</a>。主观题依据 2026-12-21 划重点录音复习单与《知识点精要》整理，标「待回课本终核」处以课本页码为准。期末 12 月 31 日 16:00，D1208，先生，加油。</p>
+</main>
+
+<script>
+var Q=[];
+var RN="录音未直接划此点；属作业/章节基础。老师说客观题很少、主观为主，答题要踩点——定义和影响链记准，比只记选项更值。";
+var RDIR="录音 00:00 开头提到两面性/方向性与「每年都会考」一类话（细节被杂音盖住，待核）；按精要背：正面毛布面平滑适印、反面网面粗糙但表面强度高，纵向伸缩小于横向。";
+var RSM="录音 00:46–01:46 划平滑度测量（课本 39 页）：空气泄漏法、一般用别克型平滑度仪，看别克法工作原理。";
+var RW="★录音 02:00–02:18 老师明说「很重要」、重复两遍：平衡含水量定义要背准——一定温度、湿度下纸张吸收或释放水分达到不再发生变化时的含水量。凡含水量题都往这条靠。";
+var RSURF="录音 02:50–03:32 划纸张表面强度（约 61 页）：表面强度是什么、表示方法、临界拉毛速度定义（重复问两遍）；其后一个定义疑为 VVP 值，待回课本终核。";
+var RPIG="录音 05:04–05:23 划油墨组分与颜料类别（课本 111 页）：颜料类别要记住、能默出来。";
+var RDRY="录音 08:00–08:21 划油墨干燥性能（课本 152 页）；「五种流体」候选为牛顿/假塑性/胀流型/宾汉塑性/宾汉假塑性（推断，待回 152 页图终核）。";
+var RVIS="录音 08:21–08:38 划黏度定义（课本 150–151 页）：流动中内摩擦的特性，定义要背准。";
+var RTHIX="★录音 08:38–09:20 老师明说触变性是「很重要的一个点」：定义/作用、影响因素（约 160 页）、测量方法（162 页起）。易混：假塑性看剪切速率，触变性看剪切时间。";
+var RABS="录音 10:19–10:36 补提纸张对油墨的吸收性能；吸收并非越大越好，要与油墨种类匹配、适中最佳。";
+var RMAKE="录音 06:00–07:50 划浆状/液状油墨制造与设备：搅拌机、捏合机、三辊轧墨机，设备名别写错字，考试写错很难给分。";
+function s(g,c,q,o,a,p,r,h,x,e,d){Q.push({g:g,c:c,t:"单选",q:q,o:o,a:a,p:p,r:r,h:h,x:x,e:e,d:d||""})}
+function m(g,c,q,o,a,p,r,h,x,e){Q.push({g:g,c:c,t:"多选",q:q,o:o,a:a,p:p,r:r,h:h,x:x,e:e,d:""})}
+function j(g,c,q,a,p,r,h,x,e){Q.push({g:g,c:c,t:"判断",q:q,o:["对","错"],a:a,p:p,r:r,h:h,x:x,e:e,d:""})}
+function f(g,c,q,ans,kw,p,r,h,x,e){Q.push({g:g,c:c,t:"填空",q:q,o:null,a:ans,kw:kw,p:p,r:r,h:h,x:x,e:e,d:""})}
+var G1="作业1 · 纸的组成",G2="作业2 · 结构与施胶",G3="作业3 · 纸张性质(多选)",G4="作业4 · 纸张性质(填空)",G5="作业5 · 油墨基础",G6="作业6 · 承印材料",G7="作业7 · 判断",G8="作业8 · 油墨进阶(填空)";
+var C1="第1章 纸的组成及制造",C2="第2章 纸张的结构",C3="第3–6章 纸张性能",C7="第7章 其他承印材料",C8="第8–10章 油墨组成",C12="第12–13章 干燥与光学";
+s(G1,C1,"下列哪种纤维原料几乎不含木素？（原题在作业1、2中出现3次，合并取一）",["针叶木","阔叶木","草类","棉纤维"],3,"纤维原料的化学组成",["纤维素/半纤维素/木素","造纸原则：保留纤维素、适量半纤维素、去除木素","籽毛纤维（棉花）"],RN,"棉纤维接近纯纤维素，所以几乎不含木素；木材类都含较多木素。","棉是籽毛纤维，纤维素含量极高、几乎不含木素；针叶木木素含量尤其高。");
+s(G1,C1,"机械法制浆与化学法制浆相比，最显著的特点是？",["木素去除率高","得浆率高","白度高","污染小"],1,"两种制浆方法的对比",["机械法：木素大部未除、得率高、纸易发黄","化学法：溶出木素、得率低","新闻纸多用机械木浆"],RN,"别选「木素去除率高」——那是化学法；机械法靠保留木素换得率。","机械法靠机械力分离纤维，木素大部保留，得浆率最高，代价是纸易发黄变脆。");
+s(G1,C2,"纸张两面性中，哪一面更平滑、更紧密？",["网面","反面","毛毯（毛布）面","铜网面"],2,"纸张两面性",["正面=毛布面：细小纤维/胶料/填料多，平滑适印","反面=网面：粗糙疏松但表面强度高","单面脱水成因"],RDIR,"网面=反面是同一面，别当两个选项纠结；平滑的是毛布面。","成型单面脱水：毛布面（正面）细小纤维和填料多，平滑度高、印刷适性好。");
+s(G1,C3,"下列属于动态强度的是？",["抗张强度","耐破度","戳穿强度","撕裂度"],2,"静态强度与动态强度",["静态：抗张/耐破/撕裂/耐折","动态：戳穿/环压/压缩"],RN,"耐破看着「动」，课程分类里仍是静态强度。","戳穿、环压、压缩属动态强度；抗张、耐破、撕裂、耐折属静态强度。");
+s(G1,C1,"半纤维素是除纤维素外的？",["单糖","多糖","木质素","蛋白质"],1,"植物纤维三大组分",["半纤维素：多种单糖组成的多糖，聚合度约200","亲水、极易吸水膨胀","化学稳定性差"],RN,"组成它的单糖种类多，但它本身是多糖。","半纤维素由甘露糖、葡萄糖、半乳糖等单糖聚合而成，是多糖；亲水性强。");
+s(G1,C1,"用化学药品溶出木素的制浆方法是？",["机械法","化学法","半化学法","生物法"],1,"化学法制浆",["硫酸盐法/亚硫酸盐法","尽量保留纤维素","漂白除残留木素"],RN,"半化学法是化学预处理+机械磨浆，不是「溶出木素」的主力。","化学法用化学药品溶出木素、尽量保留纤维素，如硫酸盐法、亚硫酸盐法。");
+s(G1,C1,"纤维素纤维在纸中的作用是？（原题出现2次，合并取一）",["次要成分，改善颜色","最基本组成部分、主要原料","提供抗水性","只适合彩色纸"],1,"纤维素的地位",["氢键结合力对纸强度影响最大","打浆游离羟基","填料/胶料/色料是辅料"],RN,"抗水性靠施胶，不是纤维素；纤维素羟基反而亲水。","纸的本质是植物纤维以氢键粘结成的网络，纤维素是最基本组成部分和主要原料。");
+s(G1,C1,"下列不属于木材纤维原料的是？",["针叶木","阔叶木","桉木","籽毛纤维"],3,"纤维原料分类",["木材纤维：针叶木/阔叶木（桉木属阔叶木）","非木材：草类/韧皮/籽毛"],RN,"桉木是阔叶木，别被具体树种名绕进去。","木材纤维原料为针叶木与阔叶木（桉木属阔叶木），籽毛纤维属非木材，选 D。","《印刷材料及适性》分类表：木材纤维仅针叶木、阔叶木，籽毛属非木材——定版 D；原题 C 项草类同属非木材，已换为桉木使答案唯一。");
+s(G1,C1,"关于木素，下列说法错误的是？",["疏水，不易润胀","使纸易吸水润胀、利于纤维结合","含量高需去除，否则影响纸的柔软性","残留木素光照变黄，新闻纸耐久性差"],1,"木素的性质（有害成分）",["木素疏水、坚硬、黄褐色","日光空气下发脆发黄","必须去除木素"],RN,"吸水润胀、利于结合的是纤维素/半纤维素的羟基，不是木素。","木素疏水、不溶于水，是纸的有害成分；说它助吸水结合是错的。");
+s(G1,C1,"下列不属于施胶方法的是？",["内部施胶","外部施胶","表面施胶"],1,"施胶方法分类",["内施胶：松香胶/合成胶料","表面施胶：明胶/阳离子淀粉","原理：减少液体扩散渗透"],RN,"教材只分内部施胶与表面施胶两类。","施胶方法分内部施胶与表面施胶，「外部施胶」不在教材分类内，选 B。","造纸化学品教材施胶分类：纸内（内部）施胶与纸面（表面）施胶两类，无「外部施胶」一类——定版 B，只认此项。");
+s(G2,C1,"得率最高、保留大量木素的制浆方法是？",["硫酸盐法","亚硫酸盐法","机械法","化学机械法"],2,"机械法制浆",["得率高、木素保留","新闻纸80%左右机械木浆","纸易发黄"],RN,"化学机械法得率也高，但「保留大量木素+最高」指向机械法。","机械法几乎不去除木素，得浆率最高，新闻纸主要用它。");
+s(G2,C2,"纸张 Z 向强度不足，印刷时容易出现？",["透印","拉毛","掉粉","套印不准"],1,"Z向强度与拉毛",["Z向=垂直方向抗张强度","表面强度/临界拉毛速度","VVP值"],RSURF,"掉粉掉毛是润版液润湿+摩擦致松散粒子脱落，与拉毛机理不同。","Z 向强度不足，油墨分裂力把纸面纤维拉起，即拉毛。");
+s(G2,C2,"纤维间黏结程度的指标是？",["孔隙率","相对黏结面积 RBA","平均孔半径","白度"],1,"相对黏结面积 RBA",["RBA=黏结比表面积/总黏结比表面积","孔隙结构：孔隙率/平均孔半径","水银压入法"],RN,"孔隙率、平均孔半径描述的是孔，不是黏结。","RBA 专门表征纤维间发生黏结的面积比例。");
+s(G2,C1,"下列不是内部施胶胶料的是？",["松香胶","淀粉","合成胶料","石蜡胶"],1,"内施胶与表面施胶胶料",["内施胶：松香胶/合成胶料/石蜡胶","表面施胶：明胶/阳离子淀粉"],RN,"淀粉是表面施胶的典型，别因常见就选进内部。","淀粉（阳离子淀粉）用于表面施胶，不属内部施胶胶料。");
+s(G2,C1,"内部施胶与表面施胶的共同原理是？",["增加光滑度","减少液体在纸面的扩散和渗透","提高强度","增加白度"],1,"施胶原理",["接触角θ：<90°润湿，>90°不润湿","取得憎液性能","表面施胶另有增强作用"],RN,"增强、光滑是表面施胶的附加效果，不是共同原理。","施胶取得憎液性能的原理是减少液体在纸面的扩散和渗透。");
+s(G2,C1,"提高纸张不透明度和白度的辅料是？",["胶料","填料","染料","湿强剂"],1,"填料的作用",["CaCO₃/TiO₂/滑石粉/高岭土","高白度高折射率","填料增：撕裂指数/挺度降"],RN,"染料调色、胶料抗水，都不是提不透明度的主力。","填料改善光学性质，提高白度与不透明度；但加多了撕裂指数和挺度下降。");
+s(G2,C2,"与造纸机运转方向平行的纸张方向是？",["纵向","横向","Z 向","径向"],0,"方向性",["纵向伸缩<横向","印刷用纵向纸保套印精度","纵向纸：纤维走向与长边平行"],RDIR,"Z 向是厚度方向，别和平面内的纵/横混。","纵向即造纸机运转方向，纤维多沿此排列，伸缩率小于横向。");
+m(G3,C3,"纸张的印刷适性主要包括哪些性质？（多选）",["白度","光泽度","表面强度","吸墨性"],[0,1,2,3],"印刷适性的综合性",["外观质量/流变/强度/吸湿性综合表现","实际印刷法/模拟印刷法(IGT)"],RN,"印刷适性是综合表现，四个都算，别漏选。","白度、光泽度、表面强度、吸墨性都是印刷适性的组成部分。");
+m(G3,C3,"影响纸张平滑度的因素有？（多选）",["纤维长度","压光程度","填料种类","施胶量"],[0,1,2,3],"平滑度影响因素",["印刷平滑度=表观平滑度+表面可压缩性","铜版纸>胶版纸>新闻纸","别克法测量"],RSM,"压光、填料最直观，纤维长度与施胶量也影响表面状态。","纤维、压光、填料、施胶共同决定纸面平滑程度。");
+m(G3,C3,"关于纸张酸碱性，正确的是？（多选）",["pH 低加速老化","中性纸更耐久","碱性纸不适合印刷","酸碱性不影响油墨干燥"],[0,1],"纸张酸碱性",["涂料纸pH>7/新闻纸弱酸/胶版纸近7","pH越小干燥越慢","耐久性"],RN,"C 错：涂料纸本就偏碱；D 错：纸 pH 直接拖慢氧化结膜干燥。","酸性加速老化、阻滞干燥；中性更耐久。");
+m(G3,C3,"纸张的光学性质包括？（多选）",["白度","不透明度","光泽度","抗张强度"],[0,1,2],"光学性质",["白度R457(457nm蓝光)","不透明度OP=R0/R∞","光泽度75°常用"],RN,"抗张是力学性质，混进来凑数。","白度、不透明度、光泽度是光学性质三件套。");
+m(G3,C3,"影响纸张吸墨性的因素有？（多选）",["孔隙率","施胶程度","表面粗糙度","厚度"],[0,1,2],"油墨吸收性能",["加压渗透+自由渗透","吸收适中最佳","K&N脏污试验"],RABS,"厚度影响不透明度/透印，不是吸墨性的直接因素（按作业口径）。","孔隙、施胶、粗糙度决定渗透量与速率；吸收要与油墨匹配。");
+m(G3,C3,"涂布纸的特点有？（多选）",["表面光滑","光泽度高","吸墨性强","印刷效果好"],[0,1,3],"涂布纸",["涂料层均匀平滑","提高网点还原/白度/光泽/不透明度","吸墨性应尽量小(铜版纸)"],RABS,"涂布纸吸墨比非涂布弱——判断题还会再考，别选 C。","涂布提高平滑、光泽与网点还原，但吸墨性弱于非涂布纸。");
+m(G3,C3,"纸张的强度性质包括？（多选）",["抗张强度","耐破度","撕裂度","耐折度"],[0,1,2,3],"机械强度",["裂断长L=F/(B·W)","耐破=抗张与伸长率复合","挺度/表面强度"],RN,"四项全是静态强度，全选。","抗张、耐破、撕裂、耐折都是强度性质。");
+f(G4,C3,"纸张抵抗表面剥离（拉毛）的能力称为____。","表面强度",["表面强度"],"表面强度定义",["临界拉毛速度","VVP值","IGT适性仪"],RSURF,"别答成 Z 向强度——表面强度是表面纤维/涂料粒子的结合强度。","表面强度是纸面抗油墨分裂力的能力，录音划了定义与临界拉毛速度。");
+f(G4,C3,"纸张白度是对____光的反射率（R457）。","蓝（457nm）",["蓝"],"白度测量",["主波长457nm","D65光源","视觉白度"],RN,"记数字：457 nm 蓝光，仪器 XT-48B 测 R457。","白度基于对蓝光范围（457 nm）的反射率。");
+f(G4,C3,"单位面积纸张的质量（g/m²）称为____。","定量",["定量"],"定量",["紧度=定量/厚度","影响裂断长/抗张指数"],RN,"定量不是厚度；紧度才把两者联系起来（录音划了紧度）。","定量是单位面积质量，单位 g/m²。");
+f(G4,C2,"纸张纵向与造纸机____方向平行。","运转",["运转","运行"],"方向性",["纵向伸缩<横向","纵向纸保套印"],RDIR,"答「运转/运行」都行，关键是纵向=机器方向。","纵向与造纸机运转方向平行。");
+f(G4,C1,"原纸涂布____后经压光制成涂布纸。","涂料",["涂料"],"涂布工艺",["涂料：BaSO₄/TiO₂/CaCO₃","提高网点还原能力"],RN,"涂的是涂料（颜料+胶黏剂），不是油墨。","在原纸上涂布微细粒子涂料再压光，得到均匀平滑纸面。");
+f(G4,C3,"纸张吸收油墨的能力称为____。","吸墨性（油墨吸收性能）",["吸墨","吸收"],"吸墨性",["接受性能≠吸收性能","加压渗透/自由渗透","适中最佳"],RABS,"接受性能是压印瞬间接收油墨，吸收性能是之后渗透——主观题爱考区别。","吸墨性指对油墨的渗透量与渗透速率。");
+f(G4,C3,"纸张平滑度越高，印刷网点越____。","清晰（完整）",["清晰","完整","还原"],"平滑度与网点",["印刷平滑度","着墨均匀性","印品光泽度"],RSM,"平滑度差则着墨不均、网点残缺。","高印刷平滑度利于网点完整还原、墨膜均匀。");
+f(G4,C7,"新闻纸主要用____浆制造。","机械木（浆）",["机械"],"新闻纸",["80%左右机械木浆+10–20%漂白化学木浆","含木素多易发黄","吸墨强/不透明度高"],RN,"机械木浆保留木素，所以新闻纸不耐久、白度低。","新闻纸以机械木浆为主，松软、吸墨强、易发黄变脆。");
+f(G4,C3,"纸张透过光线的程度称为____。","透明度",["透明度"],"透明度与不透明度",["不透明度OP=R0/R∞","透印PT=lg(1/OP)","定量/填料/涂布影响"],RN,"透明度与不透明度是一对反义词，别答反。","透过光线程度是透明度；普通用纸多在 50% 以下。");
+f(G4,C3,"纸张含水量过高（或变化）会导致____。","套印不准（伸缩变形）",["套印","变形","伸缩"],"含水量与套印",["平衡含水量★","横向伸缩>纵向","调湿/紧边/荷叶边"],RW,"这题直连★平衡含水量：含水变化→伸缩→套印不准，主观题踩点链。","含水量变化引起纸张伸缩变形，多色套印对不准。");
+s(G5,C8,"油墨的组成成分不包括？",["颜料","连结料","助剂（辅助剂）","水"],3,"油墨组成",["颜料赋予颜色","连结料决定流变/干燥","辅助剂调节适性","三大基本性质：颜色/流动性/干燥性"],RPIG,"水性油墨含水，但油墨的通用组成是颜料+连结料+辅助剂。","油墨由颜料、连结料、辅助剂组成；水不是通用组分。");
+s(G5,C12,"以氧化聚合（氧化结膜）方式干燥的印刷方式是？",["胶印","凹印","柔印","UV 印刷"],0,"干燥方式与版型",["胶印单张纸：氧化结膜","凹印/柔印：挥发干燥","UV：光固化","新闻：渗透干燥"],RDRY,"凹印柔印靠溶剂挥发，UV 靠光固化。","单张纸胶印油墨靠干性油氧化聚合结膜干燥。");
+s(G5,C8,"油墨的黏度主要由哪部分决定？",["颜料","连结料","助剂","溶剂"],1,"连结料的作用",["连结料是液相分散介质","决定流变/干燥/抗水/光泽","颜料决定色相"],RVIS,"颜料影响黏度，但「主要由」是连结料。","连结料赋予油墨流动与转移性能，决定流变性质。");
+s(G5,C8,"表征油墨流变性的指标是？",["黏度","色相","光泽度","耐光性"],0,"流变性指标",["黏度/屈服值/触变性","五种流体流动曲线"],RVIS,"色相光泽耐光是光学/耐抗性，不是流变。","黏度是流变性的核心指标，录音划了其定义。");
+s(G5,C12,"UV 油墨的干燥方式是？",["氧化聚合","渗透干燥","光固化","挥发干燥"],2,"UV干燥",["光引发剂→自由基→交联固化","无溶剂挥发","不受承印物/pH影响"],RDRY,"UV 是光化学干燥，与物理/化学干燥并列三大类。","UV 光激发光引发剂产生自由基，引发聚合交联固化。");
+s(G5,C8,"颜料在油墨中的作用是？",["提供颜色","提供流动性","促进干燥","增加黏度"],0,"颜料作用",["不溶于水/溶剂的固体颗粒","决定色相/透明度/耐光性","着色力/遮盖力"],RPIG,"流动性是连结料的事；颜料只管颜色与相关光学性能。","颜料赋予油墨颜色，决定色相、透明度、耐光性。");
+s(G5,C8,"下列油墨中黏度最低的是？",["胶印油墨","凹印油墨","丝网油墨","凸印油墨"],1,"各版型油墨黏度",["浆状：胶印/凸印/丝网","液状：凹印/柔印/报纸","墨层厚度：凹印8–12μm"],RMAKE,"丝网墨层最厚（20–80μm）、黏度高；凹印是液状低黏度。","凹印用低黏度液状油墨靠挥发干燥；胶印凸印丝网是浆状。");
+s(G5,C8,"油墨的触变性是指？",["黏度随（剪切）时间变化","颜色随温度变化","光泽随角度变化","干燥速度变化"],0,"触变性定义",["恒定剪切下随时间变稀、静置恢复","假塑性看剪切速率","影响因素/测量方法"],RTHIX,"★重点题：触变看时间，假塑性看速率，别答成一回事。","触变性是黏度在剪切作用下随时间下降、静置后恢复的性质。");
+s(G5,C8,"水性油墨的溶剂（分散介质）是？",["有机溶剂","水","植物油","矿物油"],1,"水基连结料",["水+树脂","安全无毒绿色环保","食品饮料软包装柔版墨"],RN,"植物油/矿物油是油型连结料组分。","水性油墨以水为溶剂，属水基连结料。");
+s(G5,C8,"颜料的着色力是指？",["颜色鲜艳程度","遮盖底色的能力","赋予承印物颜色的能力（与他色混合时呈现自身颜色的强弱）","耐光能力"],2,"着色力与遮盖力",["着色力：混合后呈现自身颜色强弱","遮盖力：不透明度/盖底色","有机颜料着色力>无机"],RPIG,"B 是遮盖力——这对概念主观题最爱互换挖坑。","着色力看呈色强弱，遮盖力看盖底色能力。");
+s(G6,C7,"塑料薄膜印刷前通常要进行什么处理？",["电晕处理","涂布","压光","施胶"],0,"电晕处理",["提高表面张力/润湿性","低能表面处理","效果随时间衰减","过度处理薄膜自粘"],RN,"涂布压光施胶都是纸的加工；薄膜靠电晕。","电晕放电提高薄膜表面张力，改善油墨附着。");
+s(G6,C7,"下列属于非吸收性承印材料的是？",["纸张","塑料薄膜","纸板","宣纸"],1,"吸收性与非吸收性",["塑料/金属/玻璃：非吸收","靠挥发/光固化干燥"],RN,"纸类都吸收；薄膜无孔隙不吸收。","塑料薄膜表面无毛细孔隙，属非吸收性承印材料。");
+s(G6,C7,"金属箔印刷油墨附着差的主要原因是？",["表面光滑、无孔隙","颜色深","太薄","导热强"],0,"金属承印材料",["表面张力/润湿","专用油墨/UV墨","镀铝纸吸收性小"],RN,"附着靠润湿+二次结合力，光滑无孔最不利。","金属箔光滑无孔隙，油墨难以润湿锚固，附着差。");
+s(G6,C7,"玻璃印刷常用什么油墨？",["水性油墨","UV 油墨","胶印油墨","新闻油墨"],1,"玻璃印刷",["非吸收性表面","UV光固化附着好"],RDRY,"普通胶印/新闻墨靠渗透氧化，在玻璃上站不住。","玻璃是非吸收性材料，常用 UV 油墨光固化附着。");
+s(G6,C7,"食品包装常用的塑料薄膜是？",["PE","PVC","PS","PET"],0,"食品包装薄膜",["PE化学稳定/热封性好","PVC不能用于食品包装","PET多作瓶与复合外层"],RN,"PET 多用于瓶和复合膜外层；单层食品包装薄膜最常用的是 PE。","PE 是食品包装最常用的塑料薄膜，选 A。","食品包装技术资料：PE 为应用最广泛的食品包装塑料薄膜，PET 主要用于瓶与复合外层——定版 A，只认此项。");
+s(G6,C12,"为使油墨润湿承印物，承印物表面张力应____油墨表面张力。",["高于","低于","等于","无关"],0,"润湿条件",["γSG>γLG","接触角θ<90°润湿","纸张高能表面/塑料低能表面","电晕提高表面张力"],RN,"方向别记反：固体表面能要高于液体才润湿。","液体表面张力小于固体表面张力时才能润湿，即承印物应高于油墨。");
+s(G6,C7,"纸板与纸的主要区别是？",["定量和厚度","颜色","原料","用途"],0,"纸与纸板",["定量/厚度界限","箱纸板/白卡纸/瓦楞纸板"],RN,"原料用途都可重叠，划分看定量厚度。","纸板定量、厚度明显大于纸。");
+s(G6,C7,"下列不是承印材料的是？",["纸张","塑料","油墨","金属"],2,"承印材料概念",["纸/塑料/金属/玻璃/合成纸","油墨是成像物质"],RN,"油墨是转移到承印物上的成像物质，不是承印物。","纸张、塑料、金属都是承印材料，油墨不是。");
+s(G6,C7,"合成纸的主要原料是？",["木浆","塑料树脂","棉纤维","草浆"],1,"合成纸",["原料与石油天然气相关","填料填充/纸化处理","静电带电性"],RN,"合成纸不含植物纤维，靠树脂+填料仿纸。","合成纸以塑料树脂为原料，添加填料或形成孔隙。");
+s(G6,C7,"不干胶标签材料主要由什么组成？",["面材、胶黏剂、底纸","面材、油墨、底纸","胶黏剂、油墨、面材","底纸、油墨、胶黏剂"],0,"不干胶结构",["面材/膜层/胶黏剂/底纸","模内标签：印刷面/中间层/胶黏层"],RN,"油墨是印上去的，不是材料组成。","不干胶由面材、胶黏剂、底纸（及膜层）构成。");
+j(G7,C2,"纸张纵向强度大于横向。",0,"方向性与强度",["纤维沿纵向排列多","纵向伸缩<横向"],RDIR,"纵向纤维多，所以强度大、伸缩小。","纤维主要沿纵向排列，纵向强度大于横向。");
+j(G7,C3,"涂布纸的吸墨性比非涂布纸强。",1,"涂布纸吸墨性",["涂料层封闭孔隙","铜版纸吸墨性应尽量小"],RABS,"与作业3多选同一坑：涂布强在平滑光泽，弱在吸墨。","涂布层使吸墨性弱于非涂布纸。");
+j(G7,C8,"油墨黏度越高，印刷适性越好。",1,"黏度适中",["黏度过高：转移差/拉毛","过低：网点扩大/透印","与纸张表面强度匹配"],RVIS,"适性讲匹配，黏度要与版型、纸张、速度相适应。","黏度过高过低都出故障，适中匹配才好。");
+j(G7,C12,"UV 油墨干燥不需要溶剂挥发。",0,"UV干燥",["光固化交联","无溶剂挥发优点"],RDRY,"UV 靠光引发聚合，本就不含挥发溶剂。","UV 干燥是光化学固化，无溶剂挥发。");
+j(G7,C7,"电晕处理是为了提高塑料薄膜的表面张力。",0,"电晕处理",["低能表面→可润湿","效果随时间衰减"],RN,"提高表面张力才能被油墨润湿附着。","电晕放电氧化表面，提高表面张力与润湿性。");
+j(G7,C3,"纸张含水量对套印精度没有影响。",1,"含水量与套印",["平衡含水量★","伸缩变形","调湿处理"],RW,"★直连平衡含水量：含水变化必伸缩，套印必受影响。","含水量变化引起伸缩变形，直接影响套印精度。");
+j(G7,C3,"新闻纸的白度比铜版纸高。",1,"白度比较",["新闻纸机械木浆白度低","铜版纸涂料TiO₂白度高","平滑度：铜版>胶版>新闻"],RN,"新闻纸发黄、铜版纸洁白，凭实物也别答反。","铜版纸白度远高于新闻纸。");
+j(G7,C7,"金属承印材料可直接用普通胶印油墨印刷。",1,"金属印刷油墨",["非吸收/光滑无孔","专用快干/UV油墨","抗水耐摩擦"],RN,"普通胶印墨靠渗透+氧化，在金属上附着干燥都不行。","金属需专用油墨（如 UV、亮光快固型），不能直接用普通胶印墨。");
+j(G7,C3,"纸张 pH 值越低，保存时间越长。",1,"酸碱性与耐久性",["酸性加速老化","中性更耐久","pH小干燥慢"],RN,"酸是纸的大敌：老化快、干燥慢。","pH 越低酸性越强，老化越快，保存越短。");
+j(G7,C8,"油墨的触变性有利于墨层流平。",0,"触变性作用",["剪切变稀利于转移","静置恢复防流淌/网点扩大","★触变性重点"],RTHIX,"按作业口径判对；深挖：触变过强反而阻碍流平，要适度——主观题答「适度触变」更稳。","适度触变使油墨受剪切时变稀转移、转移后黏度恢复，利于墨层稳定流平。");
+f(G8,C8,"树脂型连结料是树脂、植物油和____混制而成的。","矿物油（油墨油）",["矿物油","油墨油"],"树脂型连结料",["树脂/植物油—油墨油混合体系","渗透+氧化结膜干燥","亮光快干胶印墨"],RN,"三组分各司其职：树脂成膜、植物油助溶、矿物油稀释渗透。","树脂型连结料由树脂、植物油、矿物油（油墨油）混制。");
+f(G8,C8,"干燥促进剂俗称____。","燥油（催干剂）",["燥油","催干"],"催干剂",["白燥油≤10%/红燥油≤5%","钴锰铅有机酸皂","缩短诱导期"],RDRY,"红燥油催干强但用量超 5% 易在墨辊结皮。","干燥促进剂即催干剂，俗称燥油。");
+f(G8,C8,"流动性调整剂包括撤黏剂、稀释剂和____。","增稠剂",["增稠"],"流动性调整剂",["撤黏剂降黏着不改流动度","稀释剂降黏着提流动度","增稠剂改善触变防沉积"],RTHIX,"三者方向：撤黏、稀释是降，增稠是升。","增稠剂增大连结料黏度、改善触变性、防止颜料沉积。");
+f(G8,C12,"油墨干燥分为物理干燥、____和光化学干燥。","化学干燥",["化学"],"干燥三大类",["物理：渗透/挥发","化学：氧化结膜","光化学：UV/EB"],RDRY,"三大类对应连结料组分，主观题常要求举例。","干燥分物理、化学、光化学三类。");
+f(G8,C12,"衡量润湿程度的参数是____。","接触角",["接触角"],"润湿与接触角",["θ<90°润湿/θ=0完全润湿","杨氏方程γSG−γSL=γLG·cosθ"],RN,"接触角越小润湿越好，0° 完全润湿。","接触角大小衡量润湿程度。");
+f(G8,C12,"二次结合力由配向效应、____和诱导效应引起。","色散效应（分散效应）",["色散","分散"],"二次结合力",["配向=极性力","色散=色散力","诱导=诱导力","背面蹭脏"],RN,"色散/分散两种译法都认；三效应综合成二次结合力。","二次结合力由配向、色散（分散）、诱导三效应引起。");
+f(G8,C12,"挥发性油墨的干燥速度用初干性和____表示。","彻干性",["彻干"],"初干性与彻干性",["初干：固着阶段","彻干：彻底结膜","刮板细度计测定"],RDRY,"初干看 mm/30s，彻干看 s/100μm，别记反单位。","初干性表固着、彻干性表彻底干燥。");
+f(G8,C12,"透射光越多，油墨膜层透明度越____；吸收光越多，遮盖力越____。（两空用分号隔开）","大；大",["大;大","大；大","大大"],"透明度与遮盖力",["打底墨要遮盖/彩色墨要透明","折射率差大透明性降"],RPIG,"两空都是「大」，方向别答反。","透射多透明度大，吸收多遮盖力大。");
+f(G8,C8,"流体的____是其流动中内摩擦的特性。","黏度",["黏度","粘度"],"黏度定义",["黏度定义150–151页","屈服值/触变性"],RVIS,"录音划的黏度定义原句，背准。","黏度是流体流动中内摩擦的特性。");
+f(G8,C8,"屈服值是流体产生流动所需的____。","最小剪切应力",["剪切应力"],"屈服值",["宾汉流体有屈服值","五种流体流动曲线"],RDRY,"有屈服值的流体（宾汉型）不过屈服点不流动，油墨接近宾汉假塑性。","屈服值是产生流动所需的最小剪切应力。");
+
+var LS="yinshua-cailiao-74-v1";
+var state={},sel={},filter="全部",order=Q.map(function(_,i){return i}),pos=0,flipped=false,pendingFlip=false,resetArm=false,animating=false;
+try{var saved=JSON.parse(localStorage.getItem(LS)||"null");if(saved){state=saved.state||{};filter=saved.filter||"全部";if(Array.isArray(saved.order)&&saved.order.length===Q.length)order=saved.order;pos=saved.pos||0;}}catch(e){}
+Object.keys(state).forEach(function(k){var q=Q[+k];if(q&&q.d&&typeof state[k].pick==="number")state[k].ok=(state[k].pick===q.a)});
+function save(){try{localStorage.setItem(LS,JSON.stringify({state:state,filter:filter,order:order,pos:pos}))}catch(e){}}
+var FILTERS=["全部",G1,G2,G3,G4,G5,G6,G7,G8,"错题重练","争议题"];
+function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function inFilter(i){if(filter==="全部")return true;if(filter==="错题重练")return state[i]&&!state[i].ok;if(filter==="争议题")return !!Q[i].d;return Q[i].g===filter}
+function list(){return order.filter(inFilter)}
+function ansArr(q){return Array.isArray(q.a)?q.a:[q.a]}
+function ansText(q){if(q.t==="填空")return q.a;return ansArr(q).map(function(i){return "ABCD"[i]+". "+q.o[i]}).join("　")}
+function pickText(q,st){if(q.t==="填空")return "您填了「"+st.pick+"」";var p=Array.isArray(st.pick)?st.pick:[st.pick];return "您选了 "+p.map(function(i){return "ABCD"[i]}).join("")}
+function syncFilterToggle(){var f=document.getElementById("filters"),t=document.getElementById("filterToggle");if(!f||!t)return;t.textContent="筛选"+(f.hidden?" ▾":" ▴");t.setAttribute("aria-expanded",f.hidden?"false":"true")}
+function renderFilters(){document.getElementById("filters").innerHTML=FILTERS.map(function(f){var keep=filter;filter=f;var n=Q.filter(function(q,i){return inFilter(i)}).length;filter=keep;return '<button class="chip'+(f==="争议题"?" warnchip":"")+(filter===f?" on":"")+'" data-f="'+f+'">'+f+" · "+n+"</button>"}).join("");Array.prototype.forEach.call(document.querySelectorAll(".chip"),function(b){b.onclick=function(){if(animating)return;filter=b.getAttribute("data-f");pos=0;flipped=false;document.getElementById("filters").hidden=true;save();render()}});syncFilterToggle()}
+function stats(){var done=Object.keys(state).length,ok=0;Object.keys(state).forEach(function(k){if(state[k].ok)ok++});document.getElementById("stLine").innerHTML="已答 <b>"+done+" / "+Q.length+"</b> · 对 <b>"+ok+"</b> · 错 <b>"+(done-ok)+"</b> · 正确率 <b>"+(done?Math.round(ok/done*100)+"%":"—")+"</b>"}
+function frontHTML(i){var q=Q[i],st=state[i];var h='<p class="qMeta">'+q.g+" · "+q.t;if(q.h.indexOf("★")===0)h+=' · <span class="hot">★ 重点</span>';else if(q.h.indexOf("录音")===0&&q.h.indexOf("录音未")!==0)h+=' · <span class="hot">划重点涉及</span>';if(q.d)h+=' · <span class="dis">争议题 · 已定版</span>';h+='</p><p class="q">'+(i+1)+". "+esc(q.q)+"</p>";
+if(q.t==="填空"){h+='<div class="fillRow"><input id="fillInput" class="fillInput" type="text" autocomplete="off" placeholder="输入答案，关键词对即可" value="'+(st?esc(st.pick):"")+'"'+(st?" disabled":"")+'><button class="primary" id="fillBtn"'+(st?" disabled":"")+'>确认</button></div>'}
+else{h+='<div class="opts">'+q.o.map(function(o,oi){var cls="opt";if(st){if(ansArr(q).indexOf(oi)>=0)cls+=" right";else if((Array.isArray(st.pick)?st.pick:[st.pick]).indexOf(oi)>=0)cls+=" wrong"}else if(q.t==="多选"&&(sel[i]||[]).indexOf(oi)>=0)cls+=" sel";return '<button class="'+cls+'" data-oi="'+oi+'"'+(st?" disabled":"")+'><span class="L">'+"ABCD"[oi]+'</span><span>'+esc(o)+"</span></button>"}).join("")+"</div>";if(q.t==="多选"&&!st)h+='<div class="flipActions"><button class="primary" id="multiBtn">选齐了，确认判分</button></div><p class="sub" style="margin:8px 0 0;font-size:12.5px">多选漏选、多选都算错。</p>'}
+if(st)h+='<div class="flipActions"><button class="primary" id="flipBtn">翻卡看深度解析 →</button></div>';return h}
+function srcOf(q){if(q.d)return q.d;if(q.h.indexOf("★")===0||(q.h.indexOf("录音")===0&&q.h.indexOf("录音未")!==0))return "课程《知识点精要》+ 2026-12-21 划重点录音转写。";return "课程《知识点精要》与作业原题核对。"}
+function backHTML(i){var q=Q[i],st=state[i];if(!st)return '<p class="q">答完后翻到这里</p><p class="sub">考点、关联知识点与答案来源都在背面。</p>';
+var h="";
+h+='<div class="verdict '+(st.ok?"ok":"bad")+'">'+(st.ok?"答对了 ✓":"答错了 ✗")+'</div>';
+h+='<div class="ansLine">正确答案 <b>'+esc(ansText(q))+"</b>"+(st.ok?"":"　"+esc(pickText(q,st)))+"</div>";
+h+='<p class="pointLine"><b>考点</b>　'+esc(q.p)+" —— "+esc(q.e)+"</p>";
+h+='<p class="relLine"><b>关联</b>　'+q.r.slice(0,3).map(function(r){return esc(r)}).join(" · ")+"</p>";
+h+='<p class="srcLine">答案来源：'+esc(srcOf(q))+"</p>";
+h+='<div class="flipActions"><button class="ghost" id="flipBackBtn">← 翻回本题</button><button class="primary" id="backNextBtn">下一题 →</button></div>';return h}
+function flipTo(v){flipped=v;var inner=document.getElementById("flipInner");if(!inner)return;var face=document.getElementById(v?"faceBack":"faceFront");if(face)face.scrollTop=0;inner.classList.toggle("flipped",v)}
+function magicNext(){var L=list();if(pos>=L.length-1||animating)return;if(!flipped){pos++;save();render();return}
+animating=true;var nextI=L[pos+1];var front=document.getElementById("faceFront"),inner=document.getElementById("flipInner");
+front.innerHTML=frontHTML(nextI);front.scrollTop=0;
+requestAnimationFrame(function(){flipped=false;inner.classList.remove("flipped");
+setTimeout(function(){pos++;animating=false;save();render()},730)});}
+function render(){renderFilters();stats();var L=list(),card=document.getElementById("card");
+document.getElementById("barFill").style.width=(L.length?((pos+1)/L.length*100):0)+"%";
+if(!L.length){document.getElementById("posText").textContent=filter==="错题重练"?"暂无错题，先去刷题吧，先生。":"该筛选下暂无题目";card.innerHTML='<div class="face" style="position:relative"><p class="q">这里还没有题。</p><p class="sub">切回「全部」继续刷；答错的题会自动收进「错题重练」。</p></div>';document.getElementById("nums").innerHTML="";return}
+if(pos>=L.length)pos=L.length-1;if(pos<0)pos=0;
+var i=L[pos],q=Q[i],st=state[i];
+document.getElementById("posText").textContent=filter+" · 第 "+(pos+1)+" / "+L.length+" 题（全卷第 "+(i+1)+" 题）";
+card.innerHTML='<div class="flipWrap"><div class="flipInner'+(flipped?" flipped":"")+'" id="flipInner"><section class="face front" id="faceFront">'+frontHTML(i)+'</section><section class="face back" id="faceBack">'+backHTML(i)+"</section></div></div>";
+Array.prototype.forEach.call(card.querySelectorAll(".opt"),function(b){b.onclick=function(){var oi=+b.getAttribute("data-oi");
+if(q.t==="多选"){sel[i]=sel[i]||[];var k=sel[i].indexOf(oi);if(k>=0)sel[i].splice(k,1);else sel[i].push(oi);render();return}
+state[i]={pick:oi,ok:ansArr(q).indexOf(oi)>=0};save();flipped=false;pendingFlip=true;render()}});
+var mb=document.getElementById("multiBtn");if(mb)mb.onclick=function(){var p=(sel[i]||[]).slice().sort(),a=ansArr(q).slice().sort();state[i]={pick:p,ok:p.join(",")===a.join(",")};save();flipped=false;pendingFlip=true;render()};
+var fb2=document.getElementById("fillBtn"),fi=document.getElementById("fillInput");
+function submitFill(){var v=(fi.value||"").trim();if(!v)return;var norm=v.replace(/\s+/g,"");var ok=q.kw.some(function(k){return norm.indexOf(k.replace(/\s+/g,""))>=0});state[i]={pick:v,ok:ok};save();flipped=false;pendingFlip=true;render()}
+if(fb2)fb2.onclick=submitFill;if(fi)fi.addEventListener("keydown",function(e){if(e.key==="Enter")submitFill()});
+var fb=document.getElementById("flipBtn");if(fb)fb.onclick=function(){flipTo(true)};
+var fbb=document.getElementById("flipBackBtn");if(fbb)fbb.onclick=function(){flipTo(false)};
+var bn=document.getElementById("backNextBtn");if(bn)bn.onclick=magicNext;
+if(pendingFlip){pendingFlip=false;setTimeout(function(){flipTo(true)},90)}
+document.getElementById("prevBtn").disabled=pos===0;
+document.getElementById("nextBtn").textContent=pos>=L.length-1?"已是本组最后一题":"下一题 →";
+document.getElementById("nums").innerHTML=L.map(function(idx,k){var s2=state[idx];return '<button class="num'+(k===pos?" cur":"")+(s2?(s2.ok?" ok":" bad"):"")+'" data-k="'+k+'">'+(idx+1)+"</button>"}).join("");
+Array.prototype.forEach.call(document.querySelectorAll(".num"),function(b){b.onclick=function(){if(animating)return;pos=+b.getAttribute("data-k");flipped=false;save();render()}})}
+document.getElementById("filterToggle").onclick=function(){var f=document.getElementById("filters");f.hidden=!f.hidden;syncFilterToggle()};
+document.getElementById("prevBtn").onclick=function(){if(pos>0&&!animating){pos--;flipped=false;save();render()}};
+document.getElementById("nextBtn").onclick=magicNext;
+document.getElementById("sheetBtn").onclick=function(){document.getElementById("sheet").classList.toggle("show")};
+document.getElementById("shuffleBtn").onclick=function(){for(var k=order.length-1;k>0;k--){var r=Math.floor(Math.random()*(k+1)),t=order[k];order[k]=order[r];order[r]=t}pos=0;flipped=false;save();render()};
+document.getElementById("resetBtn").onclick=function(){var b=document.getElementById("resetBtn");if(!resetArm){resetArm=true;b.textContent="确认清空进度？再点一次";setTimeout(function(){resetArm=false;b.textContent="重新开始"},3500);return}resetArm=false;b.textContent="重新开始";state={};sel={};order=Q.map(function(_,i){return i});filter="全部";pos=0;flipped=false;document.getElementById("filters").hidden=true;save();render()};
+document.addEventListener("keydown",function(e){if(typeof mode!=="undefined"&&mode==="subj")return;if(e.target&&e.target.tagName==="INPUT")return;if(e.key==="ArrowRight")magicNext();else if(e.key==="ArrowLeft")document.getElementById("prevBtn").click();else if(["1","2","3","4"].indexOf(e.key)>=0){var btns=document.querySelectorAll(".opt:not(:disabled)");var b=btns[+e.key-1];if(b)b.click()}});
+render();
+
+var SUBJ=[
+{star:1,src:"出处：划重点复习单 02:00（老师明说「很重要」）＋《知识点精要》7.6 水分平衡",q:"什么是纸张的平衡含水量？受哪些因素影响？",a:["<b>定义（精要原文）</b>：一定温度、湿度环境下，纸张吸收或释放水分达到<b>不再发生变化</b>的状态，此时含水量称为平衡水分或平衡含水量。","<b>影响因素（精要原文）</b>：半纤维素比纤维素吸湿量大；亲水性强的纸平衡水分高，亲水性差的低；未施加辅料的纸比施加辅料的高；涂布纸中厚纸比薄纸高（厚纸中亲水性原纸比率高）。","<b>环境（精要原文）</b>：环境温度、相对湿度亦为影响因素；纸张脱湿速度与吸湿速度差别很大，脱湿所需时间比吸湿长得多，完全平衡需要相当长的时间。","<b>关联（精要 7.6）</b>：相对湿度一般 40%–60% 有利；含水量变化引起伸缩变形、影响套印（作业 4/7 原题）。"]},
+{star:1,src:"出处：划重点复习单 08:38（老师明说「很重要的一个点」）；定义原文《知识点精要》未载",q:"什么是油墨的触变性？它起什么作用？",a:["<b>复习单易混点（原文）</b>：假塑性看<b>剪切速率</b>（剪得越快越稀），触变性看<b>剪切时间</b>（恒定剪切下随时间变稀、静置后恢复）；不要把两者答成一回事。","<b>精要仅载</b>：增稠剂「增大连结料的黏度，改善油墨触变性，防止颜料沉积」（精要 7.10 流动性调整剂）。","<span class='warn'>⚠ 资料未载、待核：触变性的完整定义与作用，复习单只划了点（约 160 页）、精要无原文，请回课本约 160 页/PPT 抄定义背，不要按别处说法背。</span>"]},
+{star:1,src:"出处：划重点复习单 08:38–09:20（影响因素约 160 页、测量 162 页起）；《知识点精要》未载",q:"油墨触变性的影响因素与测量方法是什么？",a:["<b>复习单原文</b>：触变性影响因素（约 160 页，PPT 里有）；触变性测量方法（162 页开始）。","<span class='warn'>⚠ 资料未载、待核：影响因素条目与测量方法步骤，复习单与精要均无原文，请回课本 160–162 页/PPT 整理后背。</span>"]},
+{star:0,src:"出处：划重点复习单 00:00 涉及＋《知识点精要》7.2 两面性",q:"什么是纸张的两面性？成因与印刷影响是什么？",a:["<b>成因（精要原文）</b>：成型时单面脱水所致。","<b>正面（毛布面）</b>：细小纤维、胶料、填料多，平滑度高、印刷适性好、表面强度相对较低。","<b>反面（网面）</b>：细小纤维和填料流失，长纤维多，粗糙、疏松，着墨效果差，但表面强度较高、不易拉毛。","<b>影响（精要原文）</b>：两面平滑度、施胶度差别造成油墨接受性、吸收性不同；吸收性差别大时印品两面墨迹深浅不同；与正面接触的橡皮布堆粉堆毛比反面严重得多。"]},
+{star:0,src:"出处：划重点复习单 00:00 涉及＋《知识点精要》7.2 方向性",q:"什么是纸张的方向性？印刷为什么用纵向纸？",a:["<b>精要原文</b>：受潮伸缩率<b>纵向 &lt; 横向</b>；纵向纸为纤维走向与纸长边平行的纸，横向纸为与短边平行。","<b>精要原文</b>：为保证套印精度，印刷使用纵向纸（受潮变形小）。","纵向与造纸机运转方向平行（作业 4 原题）；纵向强度大于横向（作业 7 原题）。"]},
+{star:0,src:"出处：划重点复习单 00:26 划到＋《知识点精要》7.3 紧度与松厚度",q:"什么是纸张的紧度？它对纸张性能有什么影响？",a:["<b>定义（精要原文）</b>：紧度 = <b>定量 / 厚度</b>，g/cm³；取决于纤维种类、打浆程度与方式、网部脱水、湿压、压光程度。","<b>影响（精要原文）</b>：一般与耐破度、抗张强度相关。","<b>对吸收性（精要原文数值）</b>：紧度 0.64 → 0.49 g/cm³ 时，二甲苯吸收性 19.9 → 8.9 s（紧度越高，吸收越慢）。"]},
+{star:0,src:"出处：划重点复习单 00:46（课本 39 页）＋《知识点精要》7.3 平滑度",q:"纸张平滑度如何测量？别克法的工作原理是什么？",a:["<b>印刷平滑度（精要原文）</b>：印刷压力作用下的平滑度，是表观平滑度与表面可压缩性的综合效应，是重要的印刷适性指标；表面可压缩性决定印刷平滑度。","<b>空气泄漏法（精要原文）</b>：一定压力、面积下测一定量空气通过纸面与另一表面间隙所需时间或空气流速、流量、压力变化。","<b>别克法 Bekk（精要原文）</b>：压力 (100±2) kPa、有效面积 (10±0.05) cm²；对低平滑度试验较适宜、误差小。复习单：一般用别克型平滑度仪，看别克法工作原理。","另有本特生法、PPS 法（精要 7.3）；平滑度排序：铜版纸 &gt; 胶版纸 &gt; 新闻纸。"]},
+{star:0,src:"出处：划重点复习单 02:50（约 61 页）＋《知识点精要》7.4 表面强度、VVP 值",q:"什么是纸张表面强度与临界拉毛速度？VVP 值是什么？",a:["<b>表面强度（精要原文）</b>：纸张表面纤维、胶料、填料间和表面涂料粒子间及涂层与纸基之间的结合强度，表示印刷过程中抗油墨分裂力的能力。","<b>拉毛（精要原文）</b>：破裂的纸面出现不连续或连续的未着墨区域；造成白斑、橡皮布及墨辊清洗次数增加。","<b>VVP 值（精要原文）</b>：临界拉毛速度（Velocity）与拉毛试验油墨黏度（Viscosity）或所用油墨塑性黏度的乘积（Product）；意义是为比较不同黏度拉毛油墨测定的纸张表面强度提供便利。","<span class='warn'>⚠ 待核：临界拉毛速度的定义原文，复习单只记老师重复问两遍、精要未给定义句，请回课本约 61 页抄定义背。</span>"]},
+{star:0,src:"出处：划重点复习单 05:04（课本 111 页，能默出来）＋《知识点精要》7.9 分类",q:"油墨颜料有哪些类别？各举例说明。",a:["<b>按化合物特性（精要原文）</b>：无机颜料（络合物、金属氧化物、无机盐等，如铁蓝、铬黄、炭黑、金墨、银墨）；有机颜料（按分子聚集状态分色淀颜料、色原颜料、颜料性染料；按分子结构分偶氮颜料 -N=N-、酞菁颜料 -C=N- 等）。","<b>按色彩特性（精要原文）</b>：消色颜料（黑、白），彩色颜料（黄、品红、青、红、蓝、绿等）。","<b>颜料 vs 染料（精要原文）</b>：颜料不溶于水、油、有机溶剂，仅使物体的表面染色；染料溶于水、油、有机溶剂，使物体全部染色。"]},
+{star:0,src:"出处：划重点复习单 05:23（课本 121 页，候选待终核）＋《知识点精要》7.10 理化指标",q:"连结料的酸值、碘值、软化点各指什么？举例说明。",a:["<b>酸值（精要原文）</b>：连结料中游离酸的含量，以中和 1 g 连结料中游离羧基所需氢氧化钾的质量（mg）表示；酸值太大易亲水乳化、黏度增大甚至胶化，太小对颜料润湿性差、光泽差。","<b>碘值（精要原文）</b>：对油脂不饱和程度的描述，也可衡量干燥能力；碘值 140 以上为干性油，100 以下为不干性油，介于两者之间为半干性油。举例（精要 7.10）：干性油桐油、亚麻油，半干性油豆油，不干性油蓖麻油。","<b>软化点（精要原文）</b>：连结料树脂从固态向液态转变时的温度；因连结料是混合物，软化点不同于熔点，相变逐渐进行、没有突变点；软化点低的树脂易与溶剂亲合、溶解好，但溶剂释放性差、墨膜发黏。","<span class='warn'>⚠ 待核：121 页「值」是否为这三项、碘值单位口径，复习单标为候选推断，请回课本 121 页终核。</span>"]},
+{star:0,src:"出处：划重点复习单 06:00＋《知识点精要》7.11 油墨制造工艺",q:"浆状油墨与液状油墨有什么区别？各用于哪些印刷方式？",a:["<b>划分（复习单原文）</b>：按油墨黏度大小分浆状油墨和液状油墨。","<b>浆状油墨（精要原文）</b>：胶印、平台凸印、丝网印刷所用的油墨是黏度较高的浆状油墨。","<b>液状油墨（精要原文）</b>：照相凹版、柔版、报纸印刷所用的是黏度很小的液状油墨。","墨层厚度（精要 7.8）：胶版 1–4 μm、凹版 8–12 μm、柔版 8–18 μm、丝网 20–80 μm。"]},
+{star:0,src:"出处：划重点复习单 06:36（课本 142 页）＋《知识点精要》7.11 油墨的结构",q:"油墨系统中存在哪三种关系？各决定什么？",a:["<b>精要原文</b>：油墨是一个多相分散体系，存在三种关系及相应的平衡：①介质材料间的相互作用（液–液关系）；②颜料颗粒间的相互作用（固–固关系）；③介质材料与颜料颗粒间的相互作用（固–液关系）。","<b>精要原文</b>：液–液关系决定油墨连结料的品质，进而决定油墨的品质和品种；固–固、固–液关系决定油墨分散体系的稳定性。","<span class='warn'>⚠ 待核：142 页「这三种」是否即此三种关系，复习单标为候选推断（与精要 7.11 位置吻合），请回课本 142 页终核。</span>"]},
+{star:0,src:"出处：划重点复习单 06:50（课本 146–148 页，设备名别写错字）＋《知识点精要》7.11 浆状油墨",q:"简述浆状油墨的制造工艺与所用设备。",a:["<b>工艺流程（精要原文）</b>：调墨油炼制 → 混合 → 研磨 → 调整 → 装桶；通用流程为准备 → 配料 → 混合 → 研磨 → 调整 → 检验 → 分装。","<b>混合（精要原文）</b>：按配方及加料顺序将连结料、颜料加入料桶用搅拌机搅拌，初步浸润及分散形成糊状物；捏合机多用于分散亲油性有机颜料，排水法在捏合机中真空除水。","<b>研磨（精要原文）</b>：三辊轧墨机进一步分散研磨，细度达 15 μm 以下；三辊转速比常用 1∶3∶9，靠不同转速产生剪切力，辊内冷却水降温；通常轧 3–5 次。","<b>调整（精要原文）</b>：加入辅助剂、溶剂、调墨油、催干剂放入搅拌机混合均匀，调到合适黏度后检验、分装。设备名：搅拌机、捏合机、三辊轧墨机（复习单原话：写错字很难给分）。"]},
+{star:0,src:"出处：划重点复习单 08:00（课本 152 页）；五种流体为复习单候选推断，《知识点精要》未载",q:"流体的五种流动类型（五种流体）各有什么特点？油墨属于哪种？",a:["<b>复习单候选（原文，推断非老师原话）</b>：牛顿流体（黏度恒定、曲线过原点直线）、假塑性流体（剪切变稀）、胀流型流体（剪切变稠）、宾汉塑性流体（有屈服值、过屈服值后直线流动）、宾汉假塑性流体（有屈服值、过屈服值后剪切变稀）；油墨最接近最后一种，并带触变性。","<span class='warn'>⚠ 资料未载、待核：以上为对照流变学分类的推断，复习单明示待回课本 152 页图终核；若图里第五条标的是触变性流体，以课本为准。</span>"]},
+{star:0,src:"出处：划重点复习单 08:21（课本 150–151 页）＋作业 8 原题",q:"什么是黏度？什么是屈服值？",a:["<b>黏度（作业 8 原题句）</b>：流体的黏度是其流动中<b>内摩擦</b>的特性。复习单：黏度定义在课本 150–151 页，要背准。","<b>屈服值（作业 8 原题句）</b>：流体产生流动所需的<b>最小剪切应力</b>。","<span class='warn'>⚠ 待核：黏度定义的课本完整表述请回 150–151 页核对原句。</span>"]},
+{star:0,src:"出处：划重点复习单 09:25（课本 165 页）；油墨黏弹性曲线《知识点精要》未载",q:"什么是油墨的黏弹性？黏弹性曲线说明什么？",a:["<b>复习单原文</b>：看 165 页那个曲线；黏弹性影响因素书上自己找、自己总结，PPT 里有。","<b>精要仅载纸张黏弹性</b>：σ = η·dε/dt（含时间因素），变形分瞬时部分与时间有关部分（精要 7.4，讲的是纸张，不是油墨曲线）。","<span class='warn'>⚠ 资料未载、待核：油墨黏弹性定义、165 页曲线各段含义与影响因素，复习单与精要均无原文，请回课本 165 页/PPT 看图整理。</span>"]},
+{star:0,src:"出处：划重点复习单 10:19 补提＋《知识点精要》7.3 油墨吸收性能",q:"什么是纸张对油墨的吸收性能？与接受性能有何区别？吸收是否越大越好？",a:["<b>区别（精要原文）</b>：油墨接受性能指压印瞬间纸面接收转移油墨的能力；油墨吸收性能指纸张对印在其表面油墨的渗透量和渗透速率。两者发生时间段不同、影响因素不同。","<b>两个阶段（精要原文）</b>：加压渗透（依靠印刷压力）；自由渗透（毛细管作用）。","<b>精要原文</b>：吸收性能并非越大越好，应与油墨种类相匹配、适中最佳。吸收性很大+压力大→印迹无光泽、粉化或透印；吸收性很小+速度快→背面蹭脏、印迹不清晰。","测量（精要 7.3）：IGT 油吸收性试验、K&N 油墨脏污试验。"]},
+{star:0,src:"出处：划重点复习单 08:00＋《知识点精要》7.12 干燥、7.8 分类",q:"油墨的干燥方式有哪些？各举一例。",a:["<b>三大类（精要 7.12 原文）</b>：物理干燥、化学干燥、光化学干燥。","<b>渗透干燥</b>（物理）：连结料渗入纸内、颜料固着表面，如新闻墨（精要 7.10 矿物油型）；<b>挥发干燥</b>（物理）：靠溶剂挥发，如凹印、柔印墨（精要 7.12）。","<b>氧化结膜干燥</b>（化学）：干性油氧化聚合结膜，如胶印油墨（精要 7.12）；<b>UV 光固化</b>（光化学）：光引发剂产生自由基引发交联固化，无溶剂挥发（精要 7.12）。","<b>两个阶段（精要原文）</b>：固着阶段用初干性表示，彻底干燥阶段用彻干性表示；大多数油墨以某种干燥形式为主、同时伴随其他形式。"]},
+{star:0,src:"出处：《知识点精要》7.8 组成、7.10 辅助剂",q:"油墨由什么组成？三个基本性质是什么？",a:["<b>颜料（精要原文）</b>：不溶于水或溶剂的固体颗粒，赋予油墨颜色，决定色相、透明度、耐光性等。","<b>连结料（精要原文）</b>：使固体颗粒分散于其中的液体物质，提供转移传递性能和干燥性能，决定流变性质、干燥性质、抗水性、光泽度等，是颜色的载体。","<b>辅助剂（精要原文）</b>：调节印刷适性、色调、粘性、流动性、干燥性；如催干剂（燥油）、撤黏剂、稀释剂、增稠剂（精要 7.10）。","<b>三个基本性质（精要原文）</b>：颜色、流动性、干燥性。"]},
+{star:0,src:"出处：《知识点精要》7.12 油墨的附着——润湿、二次结合力",q:"油墨在承印物上附着的润湿条件是什么？什么是二次结合力？",a:["<b>杨氏方程（精要原文）</b>：γ<sub>SG</sub> − γ<sub>SL</sub> = γ<sub>LG</sub>·cosθ；衡量润湿程度的参数是接触角的大小。","<b>条件（精要原文）</b>：θ &gt; 90° 不能润湿；θ &lt; 90° 可以润湿；θ = 0 完全润湿；要使液体润湿固体，液体的表面张力必须小于固体的表面张力。","<b>二次结合力（精要原文）</b>：由分子间的配向效应（极性力）、分散效应（色散力）和诱导效应（诱导力）引起；大小随分子间距离减小而迅速增大，未干油墨因此造成背面蹭脏。"]}
+]
+function renderSubj(){var w=document.getElementById("subjWrap");
+var h='<p class="subjHead">共 <b>20 题</b>，题目与答案同屏，答案贴资料原文、每题标出处；《知识点精要》源自学习通第 1–13 章章节 PPT；标 ⚠ 的是复习单、精要（课件）均未载/待核，先回课本页码核对再背。<b>★</b> 为老师明说重要（平衡含水量、触变性），先背这两块；老师提醒：答题踩点、看清问纸张还是油墨，不要整段抄书。</p>';
+SUBJ.forEach(function(s,i){h+='<article class="subjCard'+(s.star?" star":"")+'"><p class="subjMeta">主观题 '+(i+1)+" / 20"+(s.star?' · <span class="starTag">★ 老师明说重要</span>':"")+" · "+s.src+'</p><p class="subjQ">'+s.q+'</p><ul class="subjA">'+s.a.map(function(x){return "<li>"+x+"</li>"}).join("")+"</ul></article>"});
+w.innerHTML=h;}
+var mode="obj";try{mode=localStorage.getItem("yinshua-cailiao-mode")||"obj"}catch(e){}
+function setMode(m){mode=m;try{localStorage.setItem("yinshua-cailiao-mode",m)}catch(e){}
+var subj=m==="subj";
+document.getElementById("tabObj").classList.toggle("on",!subj);
+document.getElementById("tabSubj").classList.toggle("on",subj);
+document.getElementById("objTop").hidden=subj;
+document.getElementById("card").hidden=subj;
+document.getElementById("objNav").hidden=subj;
+document.getElementById("sheet").hidden=subj;
+document.getElementById("subjWrap").hidden=!subj;
+if(subj&&!document.getElementById("subjWrap").innerHTML)renderSubj();}
+document.getElementById("tabObj").onclick=function(){setMode("obj")};
+document.getElementById("tabSubj").onclick=function(){setMode("subj")};
+setMode(mode==="subj"?"subj":"obj");
+
+
+</script>
+</body></html>
